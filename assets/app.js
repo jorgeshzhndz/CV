@@ -11,7 +11,7 @@
   $$('[data-mascot]').forEach(el => { el.innerHTML = mascot(el.dataset.mascot, el.dataset.size); });
   $$('[data-glyph]').forEach(el => { el.innerHTML = glyph(el.dataset.glyph, C[el.dataset.color]); });
   const mg = ['snake', 'dna', 'code', 'ecg', 'bars', 'pill', 'db', 'molecule', 'cross', 'person'], mc = ['pink', 'green', 'yellow', 'orange', 'blue'];
-  $$('.marquee .mg').forEach((el, i) => { el.innerHTML = glyph(mg[i % mg.length], '#fff'); });
+  $$('.marquee .mg').forEach((el, i) => { el.innerHTML = glyph(mg[i % mg.length], C[mc[i % mc.length]]); });
 
   // Eyes follow the pointer
   let raf = 0, px = innerWidth / 2, py = innerHeight / 2;
@@ -59,7 +59,7 @@
 
   /* ---------- Interactive pointer: glossy blobs and glyphs bloom along the path ---------- */
   if (!reduce && matchMedia('(pointer: fine)').matches) {
-    const cols = ['#111', '#111', C.blue], names = ['dna', 'ecg', 'snake', 'code', 'molecule', 'cross', 'bars', 'db', 'pill'];
+    const cols = [C.pink, C.blue, C.green, C.yellow, C.orange], names = ['dna', 'ecg', 'snake', 'code', 'molecule', 'cross', 'bars', 'db', 'pill'];
     let lx = 0, ly = 0, n = 0, last = 0;
     addEventListener('pointermove', e => {
       const now = performance.now();

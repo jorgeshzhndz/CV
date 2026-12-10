@@ -524,3 +524,4 @@ select { font: inherit; font-size: .9rem; padding: .55rem .6rem; border: 2px sol
   .project__head { gap: .8rem; }
   .project__icon { width: 56px; height: 56px; }
 }
+.about__photo { margin-top: 1.6rem; width: 168px; height: 168px; object-fit: cover; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--pink); }

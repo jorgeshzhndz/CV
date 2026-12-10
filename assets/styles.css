@@ -543,3 +543,6 @@ select { font: inherit; font-size: .9rem; padding: .55rem .6rem; border: 2px sol
 .diet-grid select { font-size: .8rem; padding: .4rem; }
 .diet-grid, .field:has(#f-frec_alcohol) { grid-column: 1 / -1; }
 .field:has(#f-frec_alcohol) select { max-width: 100%; }
+.lang-switch { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 .4rem; border: 2px solid var(--ink); border-radius: 8px; font: 800 .8rem/1 var(--mono); text-decoration: none !important; background: #fff; }
+.masthead nav a { white-space: nowrap; }
+@media (max-width: 440px) { .masthead nav li:nth-child(3) { display: none; } .masthead nav ul { gap: .55rem; } }

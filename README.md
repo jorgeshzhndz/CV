@@ -1,5 +1,5 @@
 # **Jorge Sánchez Hernández**
-### Biotechnology Graduate | Data Scientist | Healthcare & Real-World Evidence Researcher
+### Biotechnology Graduate | Data Analyst & Data Scientist | Healthcare & Real-World Evidence Researcher
 
 📍 Valencia, Spain  
 📧 [jorge7sh@gmail.com](mailto:jorge7sh@gmail.com)  

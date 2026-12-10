@@ -2,10 +2,10 @@
 (function () {
   const K = '#111';
   const C = { pink: '#ff2ec4', pinkD: '#c4127e', green: '#2fe85c', blue: '#2d5bff', yellow: '#ffe500', orange: '#ff8a00', sky: '#8fb0ff' };
-  const eye = (x, y, r = 4.2) => `<g class="eye"><g class="pupil"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.3}" fill="${K}"/><circle cx="${x + r * .35}" cy="${y - r * .5}" r="${r * .38}" fill="#fff"/></g></g>`;
+  const eye = (x, y, r = 4.2) => `<g class="eye"><ellipse class="hl" cx="${x}" cy="${y}" rx="${r * 1.9}" ry="${r * 2.2}" fill="#fff"/><g class="pupil"><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.3}" fill="${K}"/><circle cx="${x + r * .35}" cy="${y - r * .5}" r="${r * .38}" fill="#fff"/></g></g>`;
   const eyes = (y, gap = 10, r) => eye(50 - gap, y, r) + eye(50 + gap, y, r);
   const smile = (y, w = 6) => `<path class="mouth" d="M${50 - w} ${y} Q50 ${y + w * .9} ${50 + w} ${y}" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`;
-  const cheeks = y => `<ellipse cx="30" cy="${y}" rx="5" ry="3" fill="${C.pink}" opacity=".8"/><ellipse cx="70" cy="${y}" rx="5" ry="3" fill="${C.pink}" opacity=".8"/>`;
+  const cheeks = y => `<ellipse class="cheek" cx="30" cy="${y}" rx="5" ry="3" fill="${C.pink}" opacity=".8"/><ellipse class="cheek" cx="70" cy="${y}" rx="5" ry="3" fill="${C.pink}" opacity=".8"/>`;
   const legs = (y = 84) =>
     `<g class="leg leg--l"><path d="M41 ${y} q-2 12 -5 20" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="31" cy="${y + 22}" rx="10" ry="6" fill="${K}"/></g>` +
     `<g class="leg leg--r"><path d="M59 ${y} q2 12 5 20" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="69" cy="${y + 22}" rx="10" ry="6" fill="${K}"/></g>`;
@@ -40,7 +40,22 @@
       eyes(36, 11) + `<path class="mouth" d="M45 72 Q50 76 55 72" fill="none" stroke="${K}" stroke-width="3" stroke-linecap="round"/>`
   };
 
-  function mascot(type, size) {
+  /* Bold monochrome version: ink silhouette, white cut-outs, one blue accent */
+  function mono(svg) {
+    return svg.replace(/<(ellipse|path|rect|circle|text)\b([^>]*)>/g, (m, tag, attrs) => {
+      if (/class="cheek"/.test(attrs)) return '';
+      const to = /class="(hl|eye-w)"/.test(attrs) ? '#fff' : /class="acc"/.test(attrs) ? '#2d5bff' : '#111';
+      attrs = attrs.replace(/(fill|stroke)="([^"]+)"/g, (a, k, v) => v === 'none' ? a : (v === '#fff' || v === '#111') && !/class="(hl|acc)"/.test(attrs) ? a : `${k}="${to}"`);
+      return `<${tag}${attrs}>`;
+    });
+  }
+
+  function mascot(type, size, colour) {
+    const out = mascotRaw(type, size);
+    return size === 'walk' && !colour ? mono(out) : out;
+  }
+
+  function mascotRaw(type, size) {
     if (size === 'hero') return hero();
     const b = (bodies[type] || bodies.db)();
     if (size === 'walk') return `<svg viewBox="-6 0 112 112" class="mascot mascot--${type}" aria-hidden="true">${legs()}${b}</svg>`;
@@ -49,24 +64,29 @@
 
   /* Hero: blobby health-data SQL database with swirl eyes, noodle arms and big shoes */
   function hero() {
-    const B = C.blue, P = C.pink, Y = C.yellow, G = C.green, K = '#111';
-    const eye = x => `<g class="eye"><rect x="${x - 17}" y="160" width="34" height="40" rx="17" fill="${K}"/><g class="pupil"><rect x="${x - 2}" y="167" width="10" height="10" rx="3" fill="#fff"/></g></g>`;
+    const B = '#111', P = C.pink, L = '#111', Y = C.yellow, G = C.green;
+    const swirl = (x, y, rx, ry, rot) =>
+      `<g class="eye" transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${P}"/><ellipse cx="${x}" cy="${y}" rx="${rx - 7}" ry="${ry - 7}" fill="#fff"/>` +
+      `<g class="pupil"><ellipse cx="${x}" cy="${y + 6}" rx="${rx * .6}" ry="${ry * .62}" fill="${B}"/><ellipse cx="${x + 2}" cy="${y + 9}" rx="${rx * .38}" ry="${ry * .4}" fill="#fff"/>` +
+      `<path d="M${x - rx * .1} ${y + 2} a${rx * .22} ${ry * .24} 0 1 0 ${rx * .3} ${ry * .3}" fill="none" stroke="${B}" stroke-width="3" stroke-linecap="round"/></g></g>`;
     return `<svg viewBox="0 0 400 430" class="mascot mascot--hero" aria-hidden="true">
-      <ellipse cx="200" cy="414" rx="120" ry="10" fill="${K}" opacity=".12"/>
-      <g class="leg leg--l"><rect x="146" y="320" width="26" height="62" rx="13" fill="${B}"/><path d="M110 408 a30 30 0 0 1 60 -0 Z" fill="${P}"/></g>
-      <g class="leg leg--r"><rect x="228" y="320" width="26" height="62" rx="13" fill="${B}"/><path d="M230 408 a30 30 0 0 1 60 -0 Z" fill="${P}"/></g>
-      <g class="arm arm--l"><path d="M110 230 L64 284" stroke="${B}" stroke-width="26" stroke-linecap="round"/><circle cx="60" cy="290" r="22" fill="${Y}"/></g>
-      <g class="arm arm--r"><path d="M292 206 L338 140" stroke="${B}" stroke-width="26" stroke-linecap="round"/><circle cx="342" cy="132" r="22" fill="${Y}"/></g>
+      <ellipse cx="200" cy="412" rx="130" ry="12" fill="#111" opacity=".1"/>
+      <g class="leg leg--l"><path d="M160 330 C156 356 146 372 134 384" stroke="${B}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M78 404 C76 380 108 368 140 372 C168 376 178 390 172 404 C166 416 82 420 78 404 Z" fill="${B}"/><ellipse cx="108" cy="384" rx="14" ry="6" fill="#fff" opacity=".5"/></g>
+      <g class="leg leg--r"><path d="M240 330 C244 356 254 372 266 384" stroke="${B}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M322 404 C324 380 292 368 260 372 C232 376 222 390 228 404 C234 416 318 420 322 404 Z" fill="${B}"/><ellipse cx="292" cy="384" rx="14" ry="6" fill="#fff" opacity=".5"/></g>
+      <g class="arm arm--l"><path d="M104 220 C70 226 52 250 46 280" stroke="${B}" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="44" cy="292" r="17" fill="${B}"/><ellipse cx="26" cy="300" rx="8" ry="14" transform="rotate(40 26 300)" fill="${B}"/><ellipse cx="40" cy="312" rx="8" ry="13" transform="rotate(10 40 312)" fill="${B}"/></g>
+      <g class="arm arm--r"><path d="M296 200 C330 190 348 164 352 132" stroke="${B}" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="352" cy="120" r="17" fill="${B}"/><ellipse cx="338" cy="100" rx="8" ry="15" transform="rotate(-25 338 100)" fill="${B}"/><ellipse cx="358" cy="96" rx="8" ry="15" fill="${B}"/><ellipse cx="374" cy="106" rx="7" ry="13" transform="rotate(30 374 106)" fill="${B}"/></g>
       <g class="hero-db">
-        <path d="M100 120 V310 A100 30 0 0 0 300 310 V120 Z" fill="${B}"/>
-        <path d="M100 220 A100 30 0 0 0 300 220 V246 A100 30 0 0 1 100 246 Z" fill="${Y}"/>
-        <ellipse cx="200" cy="120" rx="100" ry="30" fill="${P}"/>
-        <ellipse cx="200" cy="120" rx="58" ry="14" fill="${C.pinkD}"/>
-        <rect x="236" y="272" width="44" height="14" rx="3" fill="${G}"/><rect x="251" y="257" width="14" height="44" rx="3" fill="${G}"/>
-        <text x="122" y="300" font-family="Bricolage Grotesque, DM Sans, sans-serif" font-weight="800" font-size="40" fill="#fff" letter-spacing="1">SQL</text>
-        <path class="mouth" d="M180 206 Q200 222 220 206" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
-        ${eye(160)}${eye(240)}
+        <path d="M100 130 C100 116 300 116 300 130 V300 C300 342 100 342 100 300 Z" fill="${B}"/>
+        <path d="M100 214 C120 246 280 246 300 214" fill="none" stroke="${P}" stroke-width="8" stroke-linecap="round"/><path d="M100 262 C120 294 280 294 300 262" fill="none" stroke="${Y}" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="200" cy="128" rx="100" ry="30" fill="${L}"/>
+        <ellipse cx="200" cy="128" rx="78" ry="19" fill="none" stroke="${C.blue}" stroke-width="6"/>
+        <text x="200" y="324" text-anchor="middle" font-family="Bricolage Grotesque, DM Sans, sans-serif" font-weight="800" font-size="30" fill="#fff" letter-spacing="2">SQL</text>
+        <g transform="translate(252 244)"><path d="M-9 -22 H9 V-9 H22 V9 H9 V22 H-9 V9 H-22 V-9 H-9 Z" fill="${C.blue}"/></g>
+        <path d="M118 248 H138 L146 234 L156 260 L166 240 L172 248 H186" stroke="${G}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        
+        <path class="mouth" d="M186 196 Q200 208 214 196" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
       </g>
+      ${swirl(168, 168, 22, 26, -6)}${swirl(232, 166, 22, 26, 6)}
     </svg>`;
   }
 
@@ -84,7 +104,7 @@
     db: c => `<path d="M18 22 V78 A32 10 0 0 0 82 78 V22 Z" fill="${c}"/><path d="M18 41 A32 10 0 0 0 82 41 M18 60 A32 10 0 0 0 82 60" fill="none" stroke="#fff" stroke-width="5"/><ellipse cx="50" cy="22" rx="32" ry="10" fill="${c}"/>`
   };
   const glyph = (name, c = '#111') => `<svg viewBox="0 0 100 100" class="glyph" aria-hidden="true">${G[name](c)}</svg>`;
-  const palette = [C.pink, C.green, C.blue, C.yellow, C.orange];
+  const palette = ['#111', C.blue];
   const bits = Object.keys(G).flatMap(n => palette.map(c => glyph(n, c)));
 
   window.Mascots = { mascot, glyph, bits, C };

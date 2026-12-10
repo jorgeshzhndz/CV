@@ -81,6 +81,14 @@
           <p class="section__intro">End-to-end projects on public health data: cleaning messy sources, testing hypotheses, training models and explaining the results.</p>
         </header>
 
+        <nav class="glance" aria-label="Projects at a glance">
+          <a class="glance__card" href="#cardio" style="--c:var(--pink)"><span class="glance__icon" data-mascot="heart"></span><small>Machine learning</small><b>Cardiovascular risk model</b><span>Logistic regression on 20k adults, AUC 0.79. Try it live.</span></a>
+          <a class="glance__card" href="#amr" style="--c:var(--lime)"><span class="glance__icon" data-mascot="bug"></span><small>EDA · statistics</small><b>Antibiotic resistance</b><span>114k cultures, interactive heatmap and tables.</span></a>
+          <a class="glance__card" href="#tfm" style="--c:var(--yellow)"><span class="glance__icon" data-mascot="pill"></span><small>Master's thesis</small><b>Opioid use in Navarre</b><span>2.6 M dispensations, 2013–2021. PDF download.</span></a>
+          <a class="glance__card" href="#tfg" style="--c:var(--orange)"><span class="glance__icon" data-mascot="tube"></span><small>Bachelor's thesis</small><b>Postbiotics in cancer</b><span>Systematic review of 62 studies. PDF download.</span></a>
+          <a class="glance__card" href="#game" style="--c:var(--blue)"><span class="glance__icon" data-mascot="bug"></span><small>Python · game</small><b>Pathogen hunt</b><span>My first Python project, remade for vaccine awareness.</span></a>
+        </nav>
+
         <!-- Project 1: Cardiovascular -->
         <article class="project" id="cardio">
           <div class="project__head project__head--red">
@@ -108,6 +116,9 @@
                 <a class="btn" href="https://github.com/jorgeshzhndz/Riesgo_Cardiovascular_ML" rel="noopener">Code on GitHub ↗</a>
                 <a class="btn" href="https://github.com/jorgeshzhndz/Riesgo_Cardiovascular_ML/blob/main/docs/RiesgoCardiovascular_ML.pdf" rel="noopener">Slides (ES) ↗</a>
               </div>
+              <p class="source"><b>Data:</b> Spanish Health Survey 2025 (Encuesta de Salud de España), Ministry of Health and INE. Cite as: Sánchez Hernández J. <i>Riesgo cardiovascular con machine learning</i>. GitHub, 2026.</p>
+              <p class="note"><b>Learning and outreach project, still in progress.</b> Built during my data science training to practise methods and share health science. These are not definitive health results and not medical advice.</p>
+
             </div>
 
             <div class="charts">
@@ -293,6 +304,9 @@
                 <a class="btn" href="https://github.com/jorgeshzhndz/Resistencia_Antibioticos" rel="noopener">Code on GitHub ↗</a>
                 <a class="btn" href="https://github.com/jorgeshzhndz/Resistencia_Antibioticos/blob/main/pptx/EDA_Bootcamp_The_Bridge.pdf" rel="noopener">Slides (ES) ↗</a>
               </div>
+              <p class="source"><b>Data:</b> Stanford Antibiotic Resistance Microbiology Dataset (ARMD), Stanford Health Care. Cite as: Sánchez Hernández J. <i>Resistencia a antibióticos: EDA</i>. GitHub, 2026.</p>
+              <p class="note"><b>Learning and outreach project, still in progress.</b> Built during my data science training to practise methods and share health science. These are not definitive health results and not medical advice.</p>
+
             </div>
 
             <div class="charts">
@@ -374,7 +388,11 @@
                 <li><b>×3.8</b><span>MME per capita (79.9 → 302.9)</span></li>
               </ul>
               <ul class="tags"><li>R</li><li>Real-world data</li><li>Drug utilisation</li><li>MME</li><li>Trend analysis</li></ul>
-              <p class="source"><b>Sources:</b> dispensation records from BARDENA (Navarre Health Service, SNS-O); adult population from INE. Approved by the Drug Research Ethics Committee of Hospital Clínico Universitario de Valencia. Supervised by Isabel Hurtado, Fran Llopis (FISABIO) and Mª Carmen Carceller. Master's in Research and Rational Use of Medicines, University of Valencia, July 2026.</p>
+              <div class="project__links">
+                <a class="btn btn--ink" href="assets/docs/TFM_Jorge_Sanchez_Hernandez.pdf" download>Download thesis (PDF, ES) ↓</a>
+              </div>
+              <p class="source"><b>Cite as:</b> Sánchez Hernández J. <i>Uso y adecuación de los opioides en el Sistema Nacional de Salud. Análisis de la tendencia de uso en la región de Navarra (2013-2021)</i>. Master's thesis, Universitat de València, 2026.<br><b>Sources:</b> dispensation records from BARDENA (Navarre Health Service, SNS-O); adult population from INE. Approved by the Drug Research Ethics Committee of Hospital Clínico Universitario de Valencia. Supervised by Isabel Hurtado, Fran Llopis (FISABIO) and Mª Carmen Carceller. Master's in Research and Rational Use of Medicines, University of Valencia, July 2026.</p>
+              <p class="note"><b>Academic work, not clinical guidance.</b> Descriptive results for one region and period. They need confirmation with further research, and I keep learning and updating my methods.</p>
             </div>
             <div class="charts">
               <figure class="chart-card chart-card--wide">
@@ -416,8 +434,10 @@
               <ul class="tags"><li>Systematic review</li><li>PRISMA</li><li>Microbiome</li><li>Oncology</li></ul>
               <div class="project__links">
                 <a class="btn btn--ink" href="https://zaguan.unizar.es/record/152754?ln=es" rel="noopener">Read it on Zaguán ↗</a>
+                <a class="btn" href="assets/docs/TFG_Jorge_Sanchez_Hernandez.pdf" download>Download thesis (PDF, ES) ↓</a>
               </div>
               <p class="source"><b>Source:</b> Sánchez Hernández J. <i>Papel de los postbióticos en cáncer: una revisión bibliográfica</i>. Bachelor's thesis, University of Zaragoza, 2024. Supervised by Eva Latorre Duque. Each row cites its original study.</p>
+              <p class="note"><b>Academic review, not clinical guidance.</b> Much of the evidence comes from cell and animal studies, so it needs confirmation in human trials. The field moves fast and I keep learning to stay current.</p>
             </div>
             <figure class="chart-card chart-card--wide">
               <figcaption><b>Postbiotic explorer</b><span>Filter by cancer type or effect, search, and sort any column.</span></figcaption>
@@ -493,7 +513,7 @@
             <button class="btn" type="button" id="g-new">New sample</button>
           </div>
           <ul class="game__legend" id="g-list"></ul>
-          <p class="game__src">"Hundir la flota" was my very first Python project, built to learn the basics. I rebuilt it here around what drives most of my work: communicating science, health, technology and new advances in tech in a way anyone can play with. Original terminal version: <a href="https://github.com/jorgeshzhndz/Hundir_La_Flota" rel="noopener">Hundir la flota in Python ↗</a></p>
+          <p class="game__src"><b>Learning and outreach project.</b> "Hundir la flota" was my very first Python project, built to learn the basics. I rebuilt it here around what drives most of my work: communicating science, health, technology and new advances in tech in a way anyone can play with. Original terminal version: <a href="https://github.com/jorgeshzhndz/Hundir_La_Flota" rel="noopener">Hundir la flota in Python ↗</a></p>
         </div>
         <div>
           <div class="board" id="board" role="grid" aria-label="Sample grid: click a cell to test it"></div>

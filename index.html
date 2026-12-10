@@ -25,6 +25,7 @@
         <ul>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#demo">Live demo</a></li>
+          <li class="hide-sm"><a href="#game">Game</a></li>
           <li class="hide-sm"><a href="#about">About</a></li>
           <li class="hide-sm"><a href="#experience">Experience</a></li>
           <li><a href="#contact" class="nav-cta">Contact</a></li>
@@ -51,16 +52,20 @@
         </div>
         <div class="hero__art">
           <div class="hero__blob" aria-hidden="true"></div>
+          <span class="hg hg--1" data-glyph="snake" data-color="green"></span>
+          <span class="hg hg--2" data-glyph="code" data-color="pink"></span>
+          <span class="hg hg--3" data-glyph="dna" data-color="orange"></span>
+          <span class="hg hg--4" data-glyph="ecg" data-color="pink"></span>
+          <span class="hg hg--5" data-glyph="bars" data-color="green"></span>
+          <span class="hg hg--6" data-glyph="person" data-color="blue"></span>
           <button class="hero__mascot" type="button" data-mascot="db" data-size="hero" aria-label="Database mascot. Click me!"></button>
           <span class="hero__hint" aria-hidden="true">click me</span>
-          <div class="hero__float hero__float--a" data-mascot="pill" aria-hidden="true"></div>
-          <div class="hero__float hero__float--b" data-mascot="chart" aria-hidden="true"></div>
         </div>
       </div>
       <div class="marquee" aria-hidden="true">
         <div class="marquee__track">
-          <span>Exploratory data analysis</span><span>✦</span><span>Machine learning</span><span>✦</span><span>Pharmacoepidemiology</span><span>✦</span><span>Real-world evidence</span><span>✦</span><span>SQL databases</span><span>✦</span><span>Data pipelines</span><span>✦</span>
-          <span>Exploratory data analysis</span><span>✦</span><span>Machine learning</span><span>✦</span><span>Pharmacoepidemiology</span><span>✦</span><span>Real-world evidence</span><span>✦</span><span>SQL databases</span><span>✦</span><span>Data pipelines</span><span>✦</span>
+          <span>Exploratory data analysis</span><span class="mg"></span><span>Machine learning</span><span class="mg"></span><span>Pharmacoepidemiology</span><span class="mg"></span><span>Real-world evidence</span><span class="mg"></span><span>SQL databases</span><span class="mg"></span><span>Data pipelines</span><span class="mg"></span>
+          <span>Exploratory data analysis</span><span class="mg"></span><span>Machine learning</span><span class="mg"></span><span>Pharmacoepidemiology</span><span class="mg"></span><span>Real-world evidence</span><span class="mg"></span><span>SQL databases</span><span class="mg"></span><span>Data pipelines</span><span class="mg"></span>
         </div>
       </div>
     </section>
@@ -263,7 +268,7 @@
     <section class="section section--tight">
       <div class="wrap">
         <article class="project" id="amr">
-          <div class="project__head project__head--lime">
+          <div class="project__head project__head--blue">
             <div class="project__icon" data-mascot="bug" aria-hidden="true"></div>
             <div>
               <p class="project__tag">Exploratory data analysis · Statistics</p>
@@ -310,6 +315,31 @@
               </figure>
             </div>
 
+            <figure class="chart-card chart-card--wide">
+              <figcaption><b>Resistance map: bacteria × antibiotic</b><span>% resistant results for pairs tested at least 100 times. Hover a cell for details, click a bacterium to see its profile, or sort the rows.</span></figcaption>
+              <div class="hm-tools">
+                <div class="seg" role="tablist" aria-label="Sort bacteria" id="hm-sort">
+                  <button role="tab" aria-selected="true" data-sort="freq">Most frequent</button>
+                  <button role="tab" aria-selected="false" data-sort="res">Most resistant</button>
+                  <button role="tab" aria-selected="false" data-sort="az">A–Z</button>
+                </div>
+                <label class="hm-filter"><input type="checkbox" id="hm-key"> Key antibiotics only</label>
+              </div>
+              <div class="hm" id="heatmap"></div>
+              <div class="hm-legend" aria-hidden="true"><span>0%</span><i></i><span>100%</span><span class="hm-legend__na">not tested</span></div>
+              <div class="hm-detail" id="hm-detail" aria-live="polite"></div>
+            </figure>
+
+            <figure class="chart-card chart-card--wide">
+              <figcaption><b>Explore the tables</b><span>Click a column header to sort, or type to filter.</span></figcaption>
+              <div class="seg" role="tablist" aria-label="Table" id="tbl-tabs">
+                <button role="tab" aria-selected="true" data-tbl="factors">Factors vs AMR</button>
+                <button role="tab" aria-selected="false" data-tbl="abx">Antibiotics</button>
+              </div>
+              <input type="search" class="tbl-search" id="tbl-search" placeholder="Filter rows…" aria-label="Filter table rows">
+              <div class="tbl-wrap" id="tbl"></div>
+            </figure>
+
             <details class="gallery">
               <summary>Original notebook figures</summary>
               <div class="gallery__grid">
@@ -337,12 +367,18 @@
             <p>FastAPI service that serves a trained model and stores every prediction in a Supabase (PostgreSQL) database.</p>
             <a class="mini__link" href="https://github.com/jorgeshzhndz/Taller_Despliegue_Con_DB" rel="noopener">GitHub ↗</a>
           </article>
+          <article class="mini mini--wip">
+            <div class="mini__icon" data-mascot="chart" aria-hidden="true"></div>
+            <p class="mini__tag">In progress · Furnirotech</p>
+            <h4>Data chatbot</h4>
+            <p>Data chatbot currently in development. Details coming soon.</p>
+          </article>
           <article class="mini">
             <div class="mini__icon" data-mascot="pill" aria-hidden="true"></div>
             <p class="mini__tag">Python · first bootcamp project</p>
             <h4>Battleship in the terminal</h4>
-            <p>A playable "Hundir la flota" game written in Python to practise classes, loops and NumPy boards.</p>
-            <a class="mini__link" href="https://github.com/jorgeshzhndz/Hundir_La_Flota" rel="noopener">GitHub ↗</a>
+            <p>A playable "Hundir la flota" game written in Python to practise classes, loops and NumPy boards. Play the health remake below.</p>
+            <a class="mini__link" href="#game">Play it ↓</a>
           </article>
           <article class="mini">
             <div class="mini__icon" data-mascot="tube" aria-hidden="true"></div>
@@ -351,6 +387,28 @@
             <p>Literature review on how postbiotics may act in cancer prevention and treatment.</p>
             <a class="mini__link" href="https://zaguan.unizar.es/record/152754?ln=es" rel="noopener">Read it ↗</a>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME -->
+    <section class="game" id="game">
+      <div class="wrap game__grid">
+        <div>
+          <p class="kicker">Mini game · remake of my Python "Battleship"</p>
+          <h2>Pathogen hunt</h2>
+          <p class="section__intro">Four vaccine-preventable pathogens are hiding in this 8×8 sample. You have 30 tests to find them all. Each one you uncover comes with a vaccination reminder.</p>
+          <div class="game__hud">
+            <p><b id="g-shots">30</b><span>tests left</span></p>
+            <p><b id="g-found">0/4</b><span>pathogens found</span></p>
+            <button class="btn" type="button" id="g-new">New sample</button>
+          </div>
+          <ul class="game__legend" id="g-list"></ul>
+          <p class="game__src">Original terminal version: <a href="https://github.com/jorgeshzhndz/Hundir_La_Flota" rel="noopener">Hundir la flota in Python ↗</a></p>
+        </div>
+        <div>
+          <div class="board" id="board" role="grid" aria-label="Sample grid: click a cell to test it"></div>
+          <div class="tip" id="g-tip" aria-live="polite"><p>Click any cell to run a test.</p></div>
         </div>
       </div>
     </section>

@@ -1,5 +1,5 @@
 (function () {
-  const { mascot, bits } = window.Mascots;
+  const { mascot, glyph, bits, C } = window.Mascots;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -9,6 +9,9 @@
 
   /* ---------- Mascots ---------- */
   $$('[data-mascot]').forEach(el => { el.innerHTML = mascot(el.dataset.mascot, el.dataset.size); });
+  $$('[data-glyph]').forEach(el => { el.innerHTML = glyph(el.dataset.glyph, C[el.dataset.color]); });
+  const mg = ['snake', 'dna', 'code', 'ecg', 'bars', 'pill', 'db', 'molecule', 'cross', 'person'], mc = ['pink', 'green', 'yellow', 'orange', 'blue'];
+  $$('.marquee .mg').forEach((el, i) => { el.innerHTML = glyph(mg[i % mg.length], C[mc[i % mc.length]]); });
 
   // Eyes follow the pointer
   let raf = 0, px = innerWidth / 2, py = innerHeight / 2;
@@ -257,6 +260,134 @@
     }));
     update();
   }
+
+  /* ---------- AMR heatmap ---------- */
+  fetch('assets/data/amr_heatmap.json').then(r => r.json()).then(H => {
+    const el = $('#heatmap'), det = $('#hm-detail');
+    const V = {}; H.cells.forEach(([r, c, v]) => { (V[r] = V[r] || {})[c] = v; });
+    const KEY = ['Ampicillin', 'Ciprofloxacin', 'Levofloxacin', 'Trimethoprim/Sulfamethoxazole', 'Ceftriaxone', 'Meropenem', 'Imipenem', 'Vancomycin', 'Oxacillin', 'Gentamicin', 'Nitrofurantoin', 'Piperacillin/Tazobactam', 'Linezolid', 'Daptomycin', 'Erythromycin'];
+    const mean = r => { const v = Object.values(V[r] || {}); return v.reduce((a, b) => a + b, 0) / (v.length || 1); };
+    // Light yellow → green → blue → pink as resistance grows
+    const stops = [[255, 248, 200], [120, 235, 150], [45, 91, 255], [196, 18, 126]];
+    const col = v => { const t = v / 100 * 3, i = Math.min(2, Math.floor(t)), f = t - i, a = stops[i], b = stops[i + 1];
+      return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(',')})`; };
+    let sort = 'freq', key = false, sel = null;
+    function draw() {
+      const cols = H.abx.map((n, c) => [n, c]).filter(([n]) => !key || KEY.includes(n));
+      const rows = H.org.map((n, r) => [n, r]);
+      if (sort === 'res') rows.sort((a, b) => mean(b[1]) - mean(a[1]));
+      if (sort === 'az') rows.sort((a, b) => a[0].localeCompare(b[0]));
+      el.style.setProperty('--cols', cols.length);
+      el.innerHTML = `<div class="hm__corner"></div>` + cols.map(([n]) => `<div class="hm__col"><span>${n}</span></div>`).join('') +
+        rows.map(([n, r]) => `<button type="button" class="hm__row${sel === r ? ' is-sel' : ''}" data-r="${r}">${n}</button>` +
+          cols.map(([a, c]) => { const v = V[r] && V[r][c];
+            return v === undefined ? `<span class="hm__c hm__c--na"></span>`
+              : `<span class="hm__c" style="background:${col(v)}" data-r="${r}" data-c="${c}" title="${n} · ${a}: ${v}% resistant">${cols.length < 20 ? v : ''}</span>`; }).join('')).join('');
+    }
+    function detail(r) {
+      sel = r; const e = Object.entries(V[r] || {}).map(([c, v]) => [H.abx[c], v]).sort((a, b) => b[1] - a[1]);
+      det.innerHTML = `<p class="hm-detail__t">${H.org[r]} <span>· ${e.length} antibiotics tested · mean ${Math.round(mean(r))}% resistant</span></p>` +
+        `<ul class="bars">${e.slice(0, 12).map(([k, v], i) => `<li class="${v >= 50 ? 'is-hi' : ''}"><span class="bars__k">${k}</span><span class="bars__t"><span class="bars__v" style="--w:${v}%;--i:${i}"></span></span><b>${v}%</b></li>`).join('')}</ul>`;
+      draw();
+    }
+    el.addEventListener('click', e => { const t = e.target.closest('[data-r]'); if (t) detail(+t.dataset.r); });
+    el.addEventListener('pointerover', e => { const t = e.target.closest('.hm__c[data-c]'); if (!t) return;
+      $$('.hm__col', el).forEach(x => x.classList.remove('is-hov'));
+      $$('.hm__row', el).forEach(x => x.classList.toggle('is-hov', x.dataset.r === t.dataset.r)); });
+    tabs('#hm-sort', 'sort', s => { sort = s; draw(); });
+    $('#hm-key').addEventListener('change', e => { key = e.target.checked; draw(); });
+    detail(H.org.findIndex(o => /MRSA/.test(o)));
+  });
+
+  /* ---------- Sortable tables ---------- */
+  const TABLES = {
+    factors: { cols: ['Variable', 'Block', 'Lowest AMR', 'Highest AMR', 'Diff (pp)', "Cramér's V"], num: [4, 5], rows: [
+      ['Sex (coded 0/1)', 'Demographic', '0: 65.2%', '1: 74.1%', 8.9, 0.084], ['Sample type', 'Clinical', 'Urine: 66.2%', 'Respiratory: 74.6%', 8.4, 0.058],
+      ['Area deprivation (ADI)', 'Socioeconomic', 'Q1: 65.1%', 'Q5: 73.1%', 8.0, 0.055], ['Age', 'Demographic', '18–24: 62.1%', '75–84: 69.7%', 7.6, 0.054],
+      ['ADI state rank', 'Socioeconomic', 'Q1: 66.2%', 'Q5: 75.0%', 8.8, 0.054], ['Admission mode', 'Hospital', 'Outpatient: 65.8%', 'Inpatient: 68.9%', 3.1, 0.033],
+      ['Intensive care (ICU)', 'Hospital', 'No', 'Yes', null, 0.027], ['Emergency (ER)', 'Hospital', '–', '–', null, 0.0]] },
+    abx: { cols: ['Antibiotic', 'Group', 'Tests', '% resistant', '95% CI'], num: [2, 3], rows: [
+      ['Ampicillin', 'Most tested', 63023, 50.2, '49.9–50.6'], ['Erythromycin', 'Most tested', 11617, 46.2, '45.3–47.1'], ['Tetracycline', 'Most tested', 44822, 43.8, '43.4–44.3'],
+      ['Piperacillin', 'Most tested', 1015, 36.0, '33.1–39.0'], ['Moxifloxacin', 'Most tested', 6801, 35.8, '34.6–36.9'], ['Penicillin', 'Most tested', 16489, 35.3, '34.6–36.1'],
+      ['Cefuroxime', 'Most tested', 5002, 34.8, '33.5–36.2'], ['Clindamycin', 'Most tested', 11983, 34.2, '33.3–35.0'], ['Oxacillin', 'Most tested', 6610, 33.4, '32.3–34.6'],
+      ['Ampicillin/Sulbactam', 'Most tested', 16642, 32.5, '31.8–33.2'], ['Trimethoprim/Sulfamethoxazole', 'Clinical use', 67263, 23.4, '23.1–23.7'],
+      ['Levofloxacin', 'Clinical use', 68801, 17.3, '17.0–17.6'], ['Ciprofloxacin', 'Clinical use', 72607, 17.2, '17.0–17.5'], ['Nitrofurantoin', 'Clinical use', 61181, 12.6, '12.3–12.9'],
+      ['Ceftriaxone', 'Clinical use', 49112, 11.0, '10.8–11.3'], ['Gentamicin', 'Clinical use', 68064, 8.5, '8.3–8.7'], ['Piperacillin/Tazobactam', 'Clinical use', 57169, 3.1, '2.9–3.2'],
+      ['Meropenem', 'Clinical use', 46387, 1.4, '1.3–1.5'], ['Ertapenem', 'Clinical use', 39454, 0.5, '0.4–0.6']] }
+  };
+  let tName = 'factors', tSort = [null, 1], tQ = '';
+  function drawTable() {
+    const T = TABLES[tName], [sc, dir] = tSort;
+    let rows = T.rows.filter(r => !tQ || r.join(' ').toLowerCase().includes(tQ));
+    if (sc !== null) rows = [...rows].sort((a, b) => { const x = a[sc], y = b[sc];
+      return (x === null) - (y === null) || (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
+    const cell = (v, i) => T.num.includes(i) ? (v === null ? '–' : i === 2 && tName === 'abx' ? v.toLocaleString('en') : v) : v;
+    $('#tbl').innerHTML = `<table class="tbl"><thead><tr>${T.cols.map((c, i) =>
+      `<th scope="col" aria-sort="${sc === i ? (dir > 0 ? 'ascending' : 'descending') : 'none'}" class="${T.num.includes(i) ? 'num' : ''}"><button type="button" data-i="${i}">${c}<span>${sc === i ? (dir > 0 ? '▲' : '▼') : '↕'}</span></button></th>`).join('')}</tr></thead>` +
+      `<tbody>${rows.map(r => `<tr>${r.map((v, i) => `<td class="${T.num.includes(i) ? 'num' : ''}">${cell(v, i)}</td>`).join('')}</tr>`).join('') || '<tr><td colspan="9">No rows match.</td></tr>'}</tbody></table>`;
+  }
+  $('#tbl').addEventListener('click', e => { const b = e.target.closest('th button'); if (!b) return;
+    const i = +b.dataset.i; tSort = [i, tSort[0] === i ? -tSort[1] : (TABLES[tName].num.includes(i) ? -1 : 1)]; drawTable(); });
+  $('#tbl-search').addEventListener('input', e => { tQ = e.target.value.trim().toLowerCase(); drawTable(); });
+  tabs('#tbl-tabs', 'tbl', n => { tName = n; tSort = [null, 1]; drawTable(); });
+
+  /* ---------- Pathogen hunt (Battleship remake) ---------- */
+  (function game() {
+    const N = 8, SHOTS = 30, board = $('#board');
+    const P = [
+      { id: 'flu', name: 'Influenza virus', len: 2, c: C.pink, g: 'molecule', tip: '<b>Flu found.</b> The seasonal flu vaccine is offered every autumn, especially to people 60+, pregnant women and people with chronic conditions.' },
+      { id: 'mea', name: 'Measles virus', len: 3, c: C.orange, g: 'molecule', tip: '<b>Measles found.</b> Two doses of the MMR vaccine protect for life. Not sure you had both? Check your vaccination record.' },
+      { id: 'pne', name: 'Pneumococcus', len: 3, c: C.green, g: 'cross', tip: '<b>Pneumococcus found.</b> The pneumococcal vaccine is recommended for adults 65+ and people at higher risk.' },
+      { id: 'hpv', name: 'HPV', len: 4, c: C.yellow, g: 'molecule', tip: '<b>HPV found.</b> The HPV vaccine prevents several cancers and is part of the adolescent schedule in Spain.' }
+    ];
+    // Circular petri dish: skip the four corners of each corner
+    const off = (r, c) => { const d = Math.min(r, N - 1 - r) + Math.min(c, N - 1 - c); return d < 0; };
+    let grid, shots, found, over;
+    function place() {
+      grid = Array.from({ length: N }, () => Array(N).fill(null));
+      for (const p of P) {
+        p.cells = []; p.hits = 0;
+        for (let t = 0; t < 500; t++) {
+          const h = Math.random() < .5, r = (Math.random() * (h ? N : N - p.len + 1)) | 0, c = (Math.random() * (h ? N - p.len + 1 : N)) | 0;
+          const cs = Array.from({ length: p.len }, (_, i) => h ? [r, c + i] : [r + i, c]);
+          if (cs.every(([y, x]) => !grid[y][x] && !off(y, x))) { cs.forEach(([y, x]) => grid[y][x] = p); p.cells = cs; break; }
+        }
+      }
+    }
+    function start() {
+      place(); shots = SHOTS; found = 0; over = false;
+      board.innerHTML = '';
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'cell' + (off(r, c) ? ' cell--off' : ''); b.dataset.r = r; b.dataset.c = c;
+        b.setAttribute('aria-label', `Row ${r + 1}, column ${c + 1}`);
+        if (off(r, c)) b.tabIndex = -1;
+        board.appendChild(b);
+      }
+      $('#g-list').innerHTML = P.map(p => `<li data-id="${p.id}"><i style="--c:${p.c}"></i>${p.name} · ${p.len} cells</li>`).join('');
+      $('#g-tip').innerHTML = '<p>Click any cell to run a test.</p>';
+      hud();
+    }
+    const hud = () => { $('#g-shots').textContent = shots; $('#g-found').textContent = `${found}/${P.length}`; };
+    board.addEventListener('click', e => {
+      const b = e.target.closest('.cell'); if (!b || b.disabled || over) return;
+      const p = grid[+b.dataset.r][+b.dataset.c]; b.disabled = true; shots--;
+      if (p) {
+        b.classList.add('cell--hit'); b.style.setProperty('--c', p.c); b.innerHTML = glyph(p.g, '#111'); p.hits++;
+        if (p.hits === p.len) { found++; $(`#g-list [data-id="${p.id}"]`).classList.add('done'); $('#g-tip').innerHTML = `<p>${p.tip}</p>`; burst(e.clientX, e.clientY, 12); }
+        else $('#g-tip').innerHTML = `<p>Positive test! Something is here. Keep looking nearby.</p>`;
+      } else { b.classList.add('cell--miss'); }
+      if (found === P.length) { over = true; $('#g-tip').innerHTML = `<p><b>Sample clear with ${shots} tests to spare!</b> Real life is easier: keep your vaccination record up to date.</p><small>Check your vaccination calendar with your health centre.</small>`; }
+      else if (!shots) {
+        over = true;
+        P.forEach(p => p.cells.forEach(([y, x]) => { const c = board.children[y * N + x]; if (!c.classList.contains('cell--hit')) { c.classList.add('cell--reveal'); c.style.setProperty('--c', p.c); } }));
+        $('#g-tip').innerHTML = `<p><b>Out of tests.</b> You found ${found} of ${P.length}. Unlike this game, vaccines don't leave it to luck: is your vaccination record up to date?</p><small>Check your vaccination calendar with your health centre.</small>`;
+      }
+      hud();
+    });
+    $('#g-new').addEventListener('click', start);
+    start();
+  })();
 
   /* ---------- Lightbox ---------- */
   const lb = $('#lightbox');

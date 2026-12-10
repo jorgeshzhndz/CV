@@ -86,7 +86,7 @@
         
         <path class="mouth" d="M186 196 Q200 208 214 196" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
       </g>
-      ${swirl(168, 168, 22, 26, -6)}${swirl(232, 166, 22, 26, 6)}
+      ${swirl(168, 167, 22, 26, 0)}${swirl(232, 167, 22, 26, 0)}
     </svg>`;
   }
 

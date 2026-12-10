@@ -25,7 +25,7 @@
         <ul>
           <li><a href="#projects">Projects</a></li>
           <li><a href="#demo">Live demo</a></li>
-          <li class="hide-sm"><a href="#game">Game</a></li>
+          <li class="hide-sm"><a href="#tfm">Theses</a></li>
           <li class="hide-sm"><a href="#about">About</a></li>
           <li class="hide-sm"><a href="#experience">Experience</a></li>
           <li><a href="https://www.linkedin.com/in/jsanchezhernandezz/" class="nav-li" rel="noopener" aria-label="LinkedIn profile">in</a></li>
@@ -42,7 +42,7 @@
         <div class="hero__copy">
           <p class="chip chip--ink">Data Analyst &amp; Data Scientist</p>
           <h1>Jorge Sánchez<br>Hernández</h1>
-          <p class="hero__lede">I turn real-world health data into clear answers: from clinical databases and pharmacoepidemiology to machine-learning models that help decide who to screen first.</p>
+          <p class="hero__lede">I turn raw data into clear decisions. I clean and join messy sources, analyse them with SQL, Python and R, build predictive models and explain the results to people who need to act on them. My background in biotechnology and health research means I'm comfortable with complex, high-stakes data.</p>
           <div class="hero__actions">
             <a class="btn btn--ink" href="#projects">See my projects</a>
             <a class="btn" href="#demo">Try the heart-risk model</a>
@@ -54,12 +54,12 @@
         </div>
         <div class="hero__art">
           <div class="hero__blob" aria-hidden="true"></div>
-          <span class="hg hg--1" data-glyph="snake" data-color="green"></span>
-          <span class="hg hg--2" data-glyph="code" data-color="pink"></span>
-          <span class="hg hg--3" data-glyph="dna" data-color="orange"></span>
-          <span class="hg hg--4" data-glyph="ecg" data-color="pink"></span>
-          <span class="hg hg--5" data-glyph="bars" data-color="green"></span>
-          <span class="hg hg--6" data-glyph="person" data-color="blue"></span>
+          <span class="hg hg--1" data-glyph="snake" data-color="ink"></span>
+          <span class="hg hg--2" data-glyph="code" data-color="ink"></span>
+          <span class="hg hg--3" data-glyph="dna" data-color="ink"></span>
+          <span class="hg hg--4" data-glyph="ecg" data-color="ink"></span>
+          <span class="hg hg--5" data-glyph="bars" data-color="ink"></span>
+          <span class="hg hg--6" data-glyph="person" data-color="ink"></span>
           <button class="hero__mascot" type="button" data-mascot="db" data-size="hero" aria-label="Database mascot. Click me!"></button>
           <span class="hero__hint" aria-hidden="true">click me</span>
         </div>
@@ -354,14 +354,97 @@
           </div>
         </article>
 
+
+        <!-- Master's thesis -->
+        <article class="project project--thesis" id="tfm">
+          <div class="project__head project__head--ink">
+            <div class="project__icon" data-mascot="pill" aria-hidden="true"></div>
+            <div>
+              <p class="project__tag">Master's thesis · Pharmacoepidemiology · Real-world data</p>
+              <h3>Opioid use in Navarre, Spain (2013–2021)</h3>
+            </div>
+          </div>
+          <div class="project__body">
+            <div class="project__text">
+              <p>Population-based retrospective study of every outpatient opioid dispensation (ATC group N02A) to adults in Navarre over nine years, using real-world data from the regional health service. I processed and analysed the data in R to describe trends in dispensations, patients treated and dose in <strong>morphine milligram equivalents per capita (MME/c)</strong>.</p>
+              <ul class="facts">
+                <li><b>2.6 M</b><span>dispensations analysed</span></li>
+                <li><b>205,407</b><span>patients</span></li>
+                <li><b>×2.1</b><span>dispensations per 100 inhabitants (30.7 → 64.9)</span></li>
+                <li><b>×3.8</b><span>MME per capita (79.9 → 302.9)</span></li>
+              </ul>
+              <ul class="tags"><li>R</li><li>Real-world data</li><li>Drug utilisation</li><li>MME</li><li>Trend analysis</li></ul>
+              <p class="source"><b>Sources:</b> dispensation records from BARDENA (Navarre Health Service, SNS-O); adult population from INE. Approved by the Drug Research Ethics Committee of Hospital Clínico Universitario de Valencia. Supervised by Isabel Hurtado, Fran Llopis (FISABIO) and Mª Carmen Carceller. Master's in Research and Rational Use of Medicines, University of Valencia, July 2026.</p>
+            </div>
+            <div class="charts">
+              <figure class="chart-card chart-card--wide">
+                <figcaption><b>Strong opioids grew fastest</b><span>Click an opioid in the legend to show or hide it. Switch between number of dispensations and dose (MME per capita).</span></figcaption>
+                <div class="seg" role="tablist" aria-label="Measure" id="op-metric">
+                  <button role="tab" aria-selected="true" data-m="disp">Dispensations</button>
+                  <button role="tab" aria-selected="false" data-m="mme">MME per capita</button>
+                </div>
+                <div class="chart" id="chart-op"></div>
+                <div class="legend" id="op-legend"></div>
+              </figure>
+              <figure class="chart-card chart-card--wide">
+                <figcaption><b>Table: 2013 vs 2021 by active ingredient</b><span>Click a column header to sort.</span></figcaption>
+                <div class="tbl-wrap" id="tbl-op"></div>
+                <p class="chart-note">Source: thesis Tables 2 and 3. Dispensations: n. MME/c: morphine milligram equivalents per inhabitant aged 18+.</p>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bachelor's thesis -->
+        <article class="project project--thesis" id="tfg">
+          <div class="project__head project__head--ink">
+            <div class="project__icon" data-mascot="tube" aria-hidden="true"></div>
+            <div>
+              <p class="project__tag">Bachelor's thesis · Systematic review · Biotechnology</p>
+              <h3>The role of postbiotics in cancer</h3>
+            </div>
+          </div>
+          <div class="project__body">
+            <div class="project__text">
+              <p>Systematic review (PRISMA) of <strong>62 studies</strong> on postbiotics, the metabolites produced by our microbiota, and how they influence the development and treatment of cancer. Evidence was strongest for digestive cancers such as colorectal cancer, where the gut hosts the largest microbial community. <strong>Butyrate</strong> stood out: it inhibits HDAC, boosting antitumour gene expression and slowing tumour growth.</p>
+              <ul class="facts">
+                <li><b>62</b><span>studies reviewed</span></li>
+                <li><b>4</b><span>cancer groups + therapy</span></li>
+                <li><b>28</b><span>postbiotic findings in the table</span></li>
+                <li><b>PRISMA</b><span>selection method</span></li>
+              </ul>
+              <ul class="tags"><li>Systematic review</li><li>PRISMA</li><li>Microbiome</li><li>Oncology</li></ul>
+              <div class="project__links">
+                <a class="btn btn--ink" href="https://zaguan.unizar.es/record/152754?ln=es" rel="noopener">Read it on Zaguán ↗</a>
+              </div>
+              <p class="source"><b>Source:</b> Sánchez Hernández J. <i>Papel de los postbióticos en cáncer: una revisión bibliográfica</i>. Bachelor's thesis, University of Zaragoza, 2024. Supervised by Eva Latorre Duque. Each row cites its original study.</p>
+            </div>
+            <figure class="chart-card chart-card--wide">
+              <figcaption><b>Postbiotic explorer</b><span>Filter by cancer type or effect, search, and sort any column.</span></figcaption>
+              <div class="filters">
+                <div class="seg" role="tablist" aria-label="Cancer type" id="pb-cancer">
+                  <button role="tab" aria-selected="true" data-v="all">All</button>
+                  <button role="tab" aria-selected="false" data-v="Digestive">Digestive</button>
+                  <button role="tab" aria-selected="false" data-v="Respiratory">Respiratory</button>
+                  <button role="tab" aria-selected="false" data-v="Gynaecological">Gynaecological</button>
+                  <button role="tab" aria-selected="false" data-v="Breast">Breast</button>
+                  <button role="tab" aria-selected="false" data-v="Therapy">Therapy</button>
+                </div>
+                <div class="seg" role="tablist" aria-label="Effect" id="pb-role">
+                  <button role="tab" aria-selected="true" data-v="all">Any effect</button>
+                  <button role="tab" aria-selected="false" data-v="Protective">Protective</button>
+                  <button role="tab" aria-selected="false" data-v="Harmful">Harmful</button>
+                </div>
+                <input type="search" class="tbl-search" id="pb-search" placeholder="Search postbiotic, microbe…" aria-label="Search postbiotics">
+              </div>
+              <div class="tbl-wrap" id="tbl-pb"></div>
+              <p class="chart-note" id="pb-count"></p>
+            </figure>
+          </div>
+        </article>
+
         <h3 class="subhead">More work</h3>
         <div class="mini-grid">
-          <article class="mini">
-            <div class="mini__icon" data-mascot="db" aria-hidden="true"></div>
-            <p class="mini__tag">Master's thesis · University of Valencia</p>
-            <h4>Opioid consumption trends in Navarre</h4>
-            <p>Analysis of opioid use over time with regional dispensing data, as part of my master's in Research and Rational Use of Medicines.</p>
-          </article>
           <article class="mini">
             <div class="mini__icon" data-mascot="chart" aria-hidden="true"></div>
             <p class="mini__tag">Deployment workshop</p>
@@ -382,13 +465,6 @@
             <p>A playable "Hundir la flota" game written in Python to practise classes, loops and NumPy boards. Play the health remake below.</p>
             <a class="mini__link" href="#game">Play it ↓</a>
           </article>
-          <article class="mini">
-            <div class="mini__icon" data-mascot="tube" aria-hidden="true"></div>
-            <p class="mini__tag">Bachelor's thesis · University of Zaragoza</p>
-            <h4>Role of postbiotics in cancer: a review</h4>
-            <p>Literature review on how postbiotics may act in cancer prevention and treatment.</p>
-            <a class="mini__link" href="https://zaguan.unizar.es/record/152754?ln=es" rel="noopener">Read it ↗</a>
-          </article>
         </div>
       </div>
     </section>
@@ -396,7 +472,7 @@
     <!-- HIRING CTA -->
     <aside class="cta-band" aria-label="Contact">
       <div class="wrap cta-band__inner">
-        <p><b>Hiring a data analyst for health or pharma?</b> I'm available and happy to talk.</p>
+        <p><b>Looking for a data analyst or data scientist?</b> I'm available and happy to talk.</p>
         <div class="cta-band__links">
           <a class="btn btn--ink" href="https://www.linkedin.com/in/jsanchezhernandezz/" rel="noopener">Message me on LinkedIn ↗</a>
           <a class="btn" href="mailto:jorge7sh@gmail.com">jorge7sh@gmail.com</a>
@@ -519,7 +595,7 @@
         <div>
           <p class="kicker">04 · Contact</p>
           <h2>Let's talk data &amp; health.</h2>
-          <p>Open to data analyst and data scientist roles, especially in healthcare, pharma and real-world evidence.</p>
+          <p>Open to data analyst and data scientist roles in any sector, with extra experience in healthcare, pharma and real-world evidence.</p>
         </div>
         <ul class="contact__links">
           <li><span>Email</span><a href="mailto:jorge7sh@gmail.com">jorge7sh@gmail.com</a></li>

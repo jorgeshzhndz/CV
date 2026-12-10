@@ -11,7 +11,7 @@
   $$('[data-mascot]').forEach(el => { el.innerHTML = mascot(el.dataset.mascot, el.dataset.size); });
   $$('[data-glyph]').forEach(el => { el.innerHTML = glyph(el.dataset.glyph, C[el.dataset.color]); });
   const mg = ['snake', 'dna', 'code', 'ecg', 'bars', 'pill', 'db', 'molecule', 'cross', 'person'], mc = ['pink', 'green', 'yellow', 'orange', 'blue'];
-  $$('.marquee .mg').forEach((el, i) => { el.innerHTML = glyph(mg[i % mg.length], C[mc[i % mc.length]]); });
+  $$('.marquee .mg').forEach((el, i) => { el.innerHTML = glyph(mg[i % mg.length], '#fff'); });
 
   // Eyes follow the pointer
   let raf = 0, px = innerWidth / 2, py = innerHeight / 2;
@@ -59,7 +59,7 @@
 
   /* ---------- Interactive pointer: glossy blobs and glyphs bloom along the path ---------- */
   if (!reduce && matchMedia('(pointer: fine)').matches) {
-    const cols = [C.pink, C.blue, C.green, C.yellow, C.orange], names = ['dna', 'ecg', 'snake', 'code', 'molecule', 'cross', 'bars', 'db', 'pill'];
+    const cols = ['#111', '#111', C.blue], names = ['dna', 'ecg', 'snake', 'code', 'molecule', 'cross', 'bars', 'db', 'pill'];
     let lx = 0, ly = 0, n = 0, last = 0;
     addEventListener('pointermove', e => {
       const now = performance.now();
@@ -410,6 +410,106 @@
     });
     $('#g-new').addEventListener('click', start);
     start();
+  })();
+
+  /* ---------- Generic sortable table ---------- */
+  function sortable(el, cols, rows, num, fmtCell) {
+    let sc = null, dir = 1;
+    const draw = rs => {
+      let r = rs;
+      if (sc !== null) r = [...rs].sort((a, b) => { const x = a[sc], y = b[sc];
+        return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * dir; });
+      el.innerHTML = `<table class="tbl"><thead><tr>${cols.map((c, i) =>
+        `<th scope="col" aria-sort="${sc === i ? (dir > 0 ? 'ascending' : 'descending') : 'none'}" class="${num.includes(i) ? 'num' : ''}"><button type="button" data-i="${i}">${c}<span>${sc === i ? (dir > 0 ? '▲' : '▼') : '↕'}</span></button></th>`).join('')}</tr></thead>` +
+        `<tbody>${r.map(row => `<tr>${row.map((v, i) => `<td class="${num.includes(i) ? 'num' : ''}">${fmtCell ? fmtCell(v, i, row) : v}</td>`).join('')}</tr>`).join('') || `<tr><td colspan="${cols.length}">No rows match.</td></tr>`}</tbody></table>`;
+    };
+    let cur = rows;
+    el.addEventListener('click', e => { const b = e.target.closest('th button'); if (!b) return;
+      const i = +b.dataset.i; dir = sc === i ? -dir : (num.includes(i) ? -1 : 1); sc = i; draw(cur); });
+    draw(rows);
+    return rs => { cur = rs; draw(rs); };
+  }
+
+  /* ---------- Master's thesis: opioids in Navarre ---------- */
+  (function opioids() {
+    const Y = [2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021];
+    const D = { Tramadol: [100950, 146213, 153072, 160565, 183770, 197337, 211861, 205073, 217336], Codeine: [39279, 49859, 54275, 55407, 53676, 58531, 55153, 40462, 35194], Fentanyl: [14360, 21664, 25373, 29098, 34407, 41533, 45102, 48437, 51230], Tapentadol: [776, 2374, 4859, 7937, 12640, 16590, 18272, 19071, 20982], Oxycodone: [3546, 7411, 10068, 12685, 14536, 15038, 14758, 15009, 15569], Morphine: [606, 843, 1286, 1712, 2606, 5905, 6582, 7352, 8053], Buprenorphine: [2105, 2939, 3161, 2978, 2717, 2428, 2645, 2605, 2413], Hydromorphone: [187, 300, 280, 281, 244, 223, 216, 210, 329] };
+    const M = { Tramadol: [29.3, 42.7, 60.5, 70, 80.4, 87, 92.4, 90.4, 95.2], Codeine: [5.7, 7.1, 7.4, 7.2, 6.7, 7, 6.5, 4.9, 4.3], Fentanyl: [30.2, 46.5, 56, 64, 75.3, 89.6, 95.1, 100.9, 105.3], Tapentadol: [3, 8.1, 14.8, 23.9, 36.5, 47.4, 50.2, 51.7, 55.4], Oxycodone: [4.9, 10.7, 14.6, 18.1, 21.9, 23, 22.4, 23, 23.9], Morphine: [.9, 1.1, 1.4, 2.2, 3, 6, 6.3, 7.7, 8.3], Buprenorphine: [5.5, 7.9, 10.3, 12.1, 11.7, 11, 11, 10.4, 9.7], Hydromorphone: [.4, .5, .5, .6, .6, .6, .6, .6, .8] };
+    const TOT = [161809, 231603, 252374, 270663, 304596, 337585, 354589, 338219, 351106];
+    const strong = ['Fentanyl', 'Tapentadol', 'Oxycodone', 'Morphine', 'Buprenorphine', 'Hydromorphone'];
+    const colr = { Tramadol: '#111', Codeine: '#8a8a8a', Fentanyl: C.blue, Tapentadol: C.pink, Oxycodone: C.orange, Morphine: C.green, Buprenorphine: '#b9b2ff', Hydromorphone: '#c9c3b5' };
+    const hidden = new Set(['Hydromorphone', 'Buprenorphine']);
+    let metric = 'disp';
+    const W = 640, H = 260, L = 52, R = 90, T = 12, B = 28;
+    function draw() {
+      const S = metric === 'disp' ? D : M, keys = Object.keys(S).filter(k => !hidden.has(k));
+      const max = Math.max(1, ...keys.flatMap(k => S[k])) * 1.08;
+      const x = i => L + i * (W - L - R) / 8, y = v => T + (H - T - B) * (1 - v / max);
+      const ticks = [0, .25, .5, .75, 1].map(f => max / 1.08 * f);
+      const f = v => metric === 'disp' ? (v >= 1000 ? Math.round(v / 1000) + 'k' : Math.round(v)) : Math.round(v);
+      const ly = {}; let prev = -1e9;
+      keys.map(k => [k, y(S[k][8]) + 4]).sort((a, b) => a[1] - b[1]).forEach(([k, v]) => { prev = ly[k] = Math.max(v, prev + 13); });
+      const over = prev - (H - B + 4); if (over > 0) for (const k in ly) ly[k] -= over;
+      $('#chart-op').innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="lines" role="img" aria-label="${metric === 'disp' ? 'Dispensations' : 'MME per capita'} by opioid, 2013 to 2021">
+        ${ticks.map(t => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" class="grid"/><text x="${L - 8}" y="${y(t) + 4}" text-anchor="end" class="ax">${f(t)}</text>`).join('')}
+        ${Y.map((yr, i) => `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="ax">${yr}</text>`).join('')}
+        <rect x="${x(7) - 14}" y="${T}" width="28" height="${H - T - B}" class="covid"/><text x="${x(7)}" y="${T + 12}" text-anchor="middle" class="ax">COVID</text>
+        ${keys.map(k => `<path d="${S[k].map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ')}" class="ln" stroke="${colr[k]}"/>
+          ${S[k].map((v, i) => `<circle cx="${x(i)}" cy="${y(v)}" r="3.5" fill="${colr[k]}"><title>${k} ${Y[i]}: ${metric === 'disp' ? v.toLocaleString('en') + ' dispensations' : v + ' MME/c'}</title></circle>`).join('')}
+          <text x="${x(8) + 8}" y="${ly[k]}" class="lab" fill="${colr[k]}">${k}</text>`).join('')}
+      </svg>`;
+      $('#op-legend').innerHTML = Object.keys(S).map(k => `<button type="button" aria-pressed="${!hidden.has(k)}" data-k="${k}"><i style="background:${colr[k]}"></i>${k}${strong.includes(k) ? ' <small>strong</small>' : ''}</button>`).join('');
+    }
+    $('#op-legend').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+      const k = b.dataset.k; hidden.has(k) ? hidden.delete(k) : hidden.add(k); draw(); });
+    tabs('#op-metric', 'm', m => { metric = m; draw(); });
+    const rows = Object.keys(D).map(k => [k, strong.includes(k) ? 'Strong' : 'Weak', D[k][0], D[k][8], +(D[k][8] / D[k][0]).toFixed(1), +(D[k][8] / TOT[8] * 100).toFixed(1), M[k][0], M[k][8]]);
+    sortable($('#tbl-op'), ['Opioid', 'Potency', 'Disp. 2013', 'Disp. 2021', 'Change ×', 'Share 2021 %', 'MME/c 2013', 'MME/c 2021'], rows, [2, 3, 4, 5, 6, 7],
+      (v, i) => i === 2 || i === 3 ? v.toLocaleString('en') : i === 4 ? `<b>${v}×</b>` : v);
+  })();
+
+  /* ---------- Bachelor's thesis: postbiotic explorer ---------- */
+  (function postbiotics() {
+    const P = [
+      ['Butyrate', 'Firmicutes; M. massiliensis', 'Digestive', 'HDAC inhibitor; AP-1 activation', 'Protective', 'Yuille 2018; Nepelska 2012'],
+      ['Hydrogen sulfide', 'Desulfovibrio piger', 'Digestive', 'Autophagy, AMPK activation, G1 arrest', 'Protective', 'Wu 2012; Zhao 2023'],
+      ['Compound K', 'Bifidobacterium spp.', 'Digestive', 'Fas activation, induces apoptosis', 'Protective', 'Zheng 2014'],
+      ['Equol', 'Bacteroidetes', 'Digestive', 'Antioxidant, caspase activation', 'Protective', 'Polimeno 2020'],
+      ['Pobt-La1, Pobt-La2', 'L. acidophilus', 'Digestive', 'Antiproliferative, anticarcinogenic', 'Protective', 'Kim 2022'],
+      ['Secondary bile acids', 'Firmicutes', 'Digestive', 'Pro-inflammatory, dysbiosis, carcinogenic', 'Harmful', 'Zeng 2019; Gumpenberger 2021'],
+      ['Putrefaction products', 'Fusobacterium spp.', 'Digestive', 'Damages gut epithelium, carcinogenic', 'Harmful', 'Kaur 2017'],
+      ['Secretome', 'L. casei', 'Digestive', 'Cytotoxic, induces apoptosis', 'Protective', 'Elham 2022'],
+      ['Secretome', 'L. acidophilus', 'Digestive', 'Wnt inhibition (SFRP1/2), ↑SMAC, ↓survivin', 'Protective', 'Isazadeh 2020; Erfanian 2023'],
+      ['Secretome', 'L. plantarum 0991; L. brevis 0983', 'Digestive', 'Antiproliferative, oxidative stress (H₂O₂)', 'Protective', 'Nowak 2022'],
+      ['Secretome', 'B. adolescentis, B. bifidum, B. animalis', 'Digestive', 'NF-κB modulation, antiproliferative', 'Protective', 'Faghfoori 2021'],
+      ['Secretome', 'S. cerevisiae var. boulardii', 'Digestive', '↓NF-κB, IL-8 and survivin', 'Protective', 'Pakbin 2023'],
+      ['Methionine', 'E. coli; Ruminococcus', 'Respiratory', 'Helps tumour cells beat nutrient restriction', 'Harmful', 'Vega 2023'],
+      ['Butyrate', 'Firmicutes', 'Respiratory', 'Anti-inflammatory, anticarcinogenic', 'Protective', 'Liu 2019'],
+      ['Lysophospholipids', 'Gram-negative bacteria', 'Gynaecological', 'Akt and MAPK activation, proliferation', 'Harmful', 'Sipos 2021'],
+      ['Lipopolysaccharides', 'Gram-negative bacteria', 'Gynaecological', 'TLR4/TLR2 activation, pro-inflammatory', 'Harmful', 'Sipos 2021'],
+      ['Hydrogen peroxide', 'L. vaginalis', 'Gynaecological', 'Antiproliferative', 'Protective', 'Pawar 2022'],
+      ['L-lactic acid', 'L. salivarius', 'Gynaecological', 'Anticarcinogenic', 'Protective', 'Pawar 2022'],
+      ['Lipopolysaccharides, pyocyanin', 'P. aeruginosa', 'Breast', 'Metastasis via Akt, weaker immune response', 'Harmful', 'Chiba 2020'],
+      ['N-acetyl-L-methionine, Neu5Ac, M1P', 'E. coli', 'Breast', 'Silences tumour suppressors, proliferative', 'Harmful', 'AlMalki 2022'],
+      ['Tryptophan metabolites (IPA, IS)', 'Gut microbiota', 'Breast', 'Less EMT and metastasis, oxidative stress in tumour', 'Protective', 'Sári 2020'],
+      ['Butyric & glycolic acid, D-mannitol, 2,3-butanediol, trans-ferulic acid', 'Gut microbiota', 'Breast', 'Cytostatic', 'Protective', 'Ujlaki 2023'],
+      ['Valinic, 4-hydroxybenzoic, hydrocinnamic, 3-hydroxyphenylacetic acids', 'Gut microbiota', 'Breast', 'Tumour proliferation', 'Harmful', 'Ujlaki 2023'],
+      ['Compound K', 'Bifidobacterium spp.', 'Breast', 'Programmed necrosis, GSKβ activation, ↓β-catenin', 'Protective', 'Won Kwak 2015'],
+      ['Butyrate', 'F. prausnitzii; A. muciniphila', 'Therapy', '↑anti-PD-L1 efficacy, ↑IFN-γ', 'Protective', 'Danne 2021'],
+      ['Butyrate', 'F. prausnitzii; A. muciniphila', 'Therapy', '↓anti-CTLA-4 efficacy, ↓T-cell activation', 'Harmful', 'Coutzac 2020'],
+      ['PQS', 'P. aeruginosa', 'Therapy', 'Pro-apoptotic (p38/MAPK), NF-κB inhibition', 'Protective', 'Chiba 2020'],
+      ['L. acidophilus extract', 'L. acidophilus', 'Therapy', '↑doxorubicin efficacy', 'Protective', 'El Hadad 2022']
+    ];
+    let cancer = 'all', role = 'all', q = '';
+    const set = sortable($('#tbl-pb'), ['Postbiotic', 'Producer', 'Cancer', 'Main effect', 'Role', 'Reference'], P, [],
+      (v, i) => i === 4 ? `<span class="pill pill--${v === 'Protective' ? 'good' : 'bad'}">${v}</span>` : i === 1 ? `<i>${v}</i>` : v);
+    const upd = () => {
+      const r = P.filter(p => (cancer === 'all' || p[2] === cancer) && (role === 'all' || p[4] === role) && (!q || p.join(' ').toLowerCase().includes(q)));
+      set(r); $('#pb-count').textContent = `${r.length} of ${P.length} findings · source: bachelor's thesis, Annex II, Tables 1–5`;
+    };
+    tabs('#pb-cancer', 'v', v => { cancer = v; upd(); });
+    tabs('#pb-role', 'v', v => { role = v; upd(); });
+    $('#pb-search').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); upd(); });
   })();
 
   /* ---------- Lightbox ---------- */

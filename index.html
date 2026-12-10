@@ -344,6 +344,14 @@
             </figure>
 
             <figure class="chart-card chart-card--wide">
+              <figcaption><b>Resistance profiles of clinically relevant bacteria</b><span>Priority pathogens (WHO list and the ESKAPE group). Pick a bacterium, then sort by any column or filter antibiotics.</span></figcaption>
+              <div class="seg seg--wrap" role="tablist" aria-label="Bacterium" id="kp-tabs"></div>
+              <input class="tbl-search" type="search" id="kp-search" placeholder="Filter antibiotics…" aria-label="Filter antibiotics">
+              <div class="tbl-wrap" id="tbl-kp"></div>
+              <p class="chart-note">Source: Stanford ARMD, % of tested isolates classified resistant (EDA heatmap). Levels: high ≥ 50%, moderate 20–49%, low &lt; 20%. Descriptive data, not treatment guidance.</p>
+            </figure>
+
+            <figure class="chart-card chart-card--wide">
               <figcaption><b>Explore the tables</b><span>Click a column header to sort, or type to filter.</span></figcaption>
               <div class="seg" role="tablist" aria-label="Table" id="tbl-tabs">
                 <button role="tab" aria-selected="true" data-tbl="factors">Factors vs AMR</button>
@@ -400,6 +408,21 @@
                 </div>
                 <div class="chart" id="chart-op"></div>
                 <div class="legend" id="op-legend"></div>
+              </figure>
+              <figure class="chart-card chart-card--wide">
+                <figcaption><b>The mix shifted towards strong opioids</b><span>Share of each active ingredient in 2013 and 2021. In 2021, fentanyl and tramadol made up 66% of the total dose. Hover a segment for its value.</span></figcaption>
+                <div class="seg" role="tablist" aria-label="Measure" id="mix-metric">
+                  <button role="tab" aria-selected="true" data-m="mme">Dose (MME/c)</button>
+                  <button role="tab" aria-selected="false" data-m="disp">Dispensations</button>
+                </div>
+                <div class="mix" id="chart-mix"></div>
+                <ul class="facts facts--row">
+                  <li><b>34,047</b><span>patients treated in 2013</span></li>
+                  <li><b>71,059</b><span>patients at the 2018 peak (×2.1)</span></li>
+                  <li><b>−22%</b><span>patients in 2020, during COVID-19</span></li>
+                  <li><b>×18</b><span>patients on tapentadol, 2013 → 2021</span></li>
+                </ul>
+                <p class="chart-note">Source: thesis Tables 2 and 3 and section 4.2.4 (patients treated per year).</p>
               </figure>
               <figure class="chart-card chart-card--wide">
                 <figcaption><b>Table: 2013 vs 2021 by active ingredient</b><span>Click a column header to sort.</span></figcaption>

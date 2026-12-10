@@ -526,3 +526,15 @@ select { font: inherit; font-size: .9rem; padding: .55rem .6rem; border: 2px sol
 }
 .about__photo { margin-top: 1.6rem; width: 168px; height: 168px; object-fit: cover; border-radius: 50%; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--pink); }
 .mini--idea { background: #e6ecff; border-style: dashed; }
+/* TFM mix bars + AMR key pathogens */
+.mix { display: grid; gap: .8rem; margin: 1rem 0; }
+.mix__row { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .6rem; align-items: center; }
+.mix__y { font: 700 .85rem/1 var(--mono); }
+.mix__bar { display: flex; height: 40px; border-radius: 8px; overflow: hidden; border: 2px solid var(--ink); }
+.mix__bar span { width: var(--w); display: grid; place-items: center; font: 700 .72rem/1.1 var(--sans); color: #111; white-space: nowrap; overflow: hidden; border-right: 1.5px solid #fff; }
+.mix__bar span[style*="#111"], .mix__bar span[style*="2d5bff"] { color: #fff; }
+.facts--row { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.seg--wrap { flex-wrap: wrap; border-radius: 16px; }
+.pill--mid { background: #ffe9c7; }
+#tbl-kp { max-height: 460px; overflow: auto; }
+#tbl-kp th { position: sticky; top: 0; z-index: 1; }

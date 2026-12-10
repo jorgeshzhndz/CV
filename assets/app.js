@@ -332,6 +332,17 @@
     tabs('#hm-sort', 'sort', s => { sort = s; draw(); });
     $('#hm-key').addEventListener('change', e => { key = e.target.checked; draw(); });
     detail(H.org.findIndex(o => /MRSA/.test(o)));
+
+    // Clinically relevant bacteria: sortable resistance tables
+    const KP = [['E. coli', 0], ['K. pneumoniae', 1], ['P. aeruginosa', 5], ['S. aureus', 4], ['MRSA', 13], ['E. faecalis', 18], ['E. faecium', 23], ['Enterobacter cloacae', 7], ['Acinetobacter', 32]];
+    $('#kp-tabs').innerHTML = KP.map(([n, r], i) => `<button role="tab" aria-selected="${i === 4}" data-kp="${r}">${n}</button>`).join('');
+    const lvl = v => v >= 50 ? '<span class="pill pill--bad">High</span>' : v >= 20 ? '<span class="pill pill--mid">Moderate</span>' : '<span class="pill pill--good">Low</span>';
+    let kr = 13, q = '';
+    const rowsFor = r => Object.entries(V[r] || {}).map(([c, v]) => [H.abx[c], v, v]).filter(x => x[0].toLowerCase().includes(q)).sort((a, b) => b[1] - a[1]);
+    const setKp = sortable($('#tbl-kp'), ['Antibiotic', '% resistant', 'Level'], rowsFor(kr), [1],
+      (v, i) => i === 1 ? `<b>${v}%</b>` : i === 2 ? lvl(v) : v);
+    tabs('#kp-tabs', 'kp', r => { kr = +r; setKp(rowsFor(kr)); });
+    $('#kp-search').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); setKp(rowsFor(kr)); });
   });
 
   /* ---------- Sortable tables ---------- */
@@ -476,6 +487,12 @@
       const k = b.dataset.k; hidden.has(k) ? hidden.delete(k) : hidden.add(k); draw(); });
     tabs('#op-metric', 'm', m => { metric = m; draw(); });
     const rows = Object.keys(D).map(k => [k, strong.includes(k) ? 'Strong' : 'Weak', D[k][0], D[k][8], +(D[k][8] / D[k][0]).toFixed(1), +(D[k][8] / TOT[8] * 100).toFixed(1), M[k][0], M[k][8]]);
+    // Mix of active ingredients, 2013 vs 2021
+    const mix = m => { const S = m === 'disp' ? D : M, ks = Object.keys(S);
+      $('#chart-mix').innerHTML = [0, 8].map(i => { const tot = ks.reduce((a, k) => a + S[k][i], 0);
+        return `<div class="mix__row"><span class="mix__y">${Y[i]}</span><div class="mix__bar">${ks.map(k => { const p = S[k][i] / tot * 100;
+          return `<span style="--w:${p}%;background:${colr[k]}" title="${k} ${Y[i]}: ${p.toFixed(1)}%">${p >= 9 ? `${k} ${Math.round(p)}%` : ''}</span>`; }).join('')}</div></div>`; }).join(''); };
+    tabs('#mix-metric', 'm', mix); mix('mme');
     sortable($('#tbl-op'), ['Opioid', 'Potency', 'Disp. 2013', 'Disp. 2021', 'Change ×', 'Share 2021 %', 'MME/c 2013', 'MME/c 2021'], rows, [2, 3, 4, 5, 6, 7],
       (v, i) => i === 2 || i === 3 ? v.toLocaleString('en') : i === 4 ? `<b>${v}×</b>` : v);
   })();

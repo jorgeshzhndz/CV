@@ -71,6 +71,7 @@ Biotechnologist with a master’s degree in Research and Rational Use of Medicin
 ## Languages
 * **Spanish:** Native
 * **English:** Fluent (C1 Advanced Cambridge)
+* **Catalan:** Intermediate
 * **Italian:** Elementary
 
 ---

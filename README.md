@@ -15,7 +15,7 @@ Biotechnologist with a master’s degree in Research and Rational Use of Medicin
 
 ## 🛠️ Technical Skills & Software
 * **Programming Languages:** Python, R, SQL
-* **Data Engineering & Science:** Pandas, Data Pipelines, Machine Learning, Predictive Modelling
+* **Data Engineering & Science:** Pandas, Machine Learning, Predictive Modelling
 * **Data Visualization & Tools:** PowerBI, ClinPGx, Office365, ClaudeAI
 * **Project Management & Collaboration:** GitHub, Scrum, Agile Methodologies
 
@@ -36,7 +36,7 @@ Biotechnologist with a master’s degree in Research and Rational Use of Medicin
 ### Bootcamp in Data Science
 **The Bridge Digital Talent Accelerator**  
 *Sept. 2026 – Present | Valencia, Spain*
-* Advanced Python programming and Data engineering (Pandas, SQL, pipelines).
+* Advanced Python programming and Data engineering (Pandas, SQL).
 * Machine Learning and Predictive Modelling.
 * Cross-functional Project Management with AI and Cybersecurity teams (GitHub, Scrum).
 

@@ -9,7 +9,7 @@
 
   /* ---------- Mascots ---------- */
   $$('[data-mascot]').forEach(el => { el.innerHTML = mascot(el.dataset.mascot, el.dataset.size); });
-  $$('[data-glyph]').forEach(el => { el.innerHTML = glyph(el.dataset.glyph, C[el.dataset.color]); });
+  $$('[data-glyph]').forEach(el => { el.innerHTML = glyph(el.dataset.glyph, el.dataset.color === 'grey' ? '#a3a29c' : el.dataset.color === 'ink' ? '#111' : C[el.dataset.color]); });
   const mg = ['snake', 'dna', 'code', 'ecg', 'bars', 'pill', 'db', 'molecule', 'cross', 'person'], mc = ['pink', 'green', 'yellow', 'orange', 'blue'];
   $$('.marquee .mg').forEach((el, i) => { el.innerHTML = glyph(mg[i % mg.length], C[mc[i % mc.length]]); });
 
@@ -59,26 +59,38 @@
 
   /* ---------- Interactive pointer: glossy blobs and glyphs bloom along the path ---------- */
   if (!reduce && matchMedia('(pointer: fine)').matches) {
-    const cols = [C.pink, C.blue, C.green, C.yellow, C.orange], names = ['dna', 'ecg', 'snake', 'code', 'molecule', 'cross', 'bars', 'db', 'pill'];
+    /* Soft glowing orbs that bloom and drift up, like floating bubbles */
+    const cols = ['#ffffff', C.orange, C.green, C.pink, C.sky, '#ffffff', C.blue];
     let lx = 0, ly = 0, n = 0, last = 0;
     addEventListener('pointermove', e => {
       const now = performance.now();
-      if (now - last < 45 || Math.hypot(e.clientX - lx, e.clientY - ly) < 34) return;
+      if (now - last < 40 || Math.hypot(e.clientX - lx, e.clientY - ly) < 28) return;
       last = now; lx = e.clientX; ly = e.clientY; n++;
       if (e.target.closest('input, select, .hm, .board, .tbl, .demo__form')) return;
-      const t = document.createElement('span'), c = cols[n % cols.length];
-      t.className = 'trail' + (n % 3 ? ' blob-dot' : '');
-      t.style.left = lx + 'px'; t.style.top = ly + 'px';
-      t.style.setProperty('--s', (n % 3 ? 10 + Math.random() * 16 : 22 + Math.random() * 10) + 'px');
-      t.style.setProperty('--c', c);
-      t.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
-      t.style.setProperty('--dy', (20 + Math.random() * 50) + 'px');
-      t.style.setProperty('--r', (Math.random() * 300 - 150) + 'deg');
-      if (!(n % 3)) t.innerHTML = glyph(names[(n / 3 | 0) % names.length], c);
+      const t = document.createElement('span');
+      t.className = 'trail orb';
+      t.style.left = lx + (Math.random() * 30 - 15) + 'px'; t.style.top = ly + (Math.random() * 30 - 15) + 'px';
+      t.style.setProperty('--s', (6 + Math.random() ** 2 * 34) + 'px');
+      t.style.setProperty('--c', cols[n % cols.length]);
+      t.style.setProperty('--dx', (Math.random() * 50 - 25) + 'px');
+      t.style.setProperty('--dy', (-30 - Math.random() * 70) + 'px');
       document.body.appendChild(t);
       t.addEventListener('animationend', () => t.remove());
     }, { passive: true });
   }
+
+  /* ---------- Ambient orbs drifting in the background ---------- */
+  (() => {
+    const amb = document.createElement('div'), cols = ['#ffffff', C.orange, C.green, C.pink, C.sky, C.blue];
+    amb.className = 'ambient'; amb.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 16; i++) {
+      const o = document.createElement('span'), r = Math.random;
+      o.className = 'orb';
+      o.style.cssText = `left:${r() * 100}%;top:${r() * 100}%;--s:${8 + r() ** 2 * 46}px;--c:${cols[i % cols.length]};--t:${9 + r() * 10}s;--d:${-r() * 10}s;--dx:${r() * 120 - 60}px;--dy:${r() * 160 - 80}px`;
+      amb.appendChild(o);
+    }
+    document.body.prepend(amb);
+  })();
 
   /* ---------- Parade along the bottom ---------- */
   const parade = $('#parade');

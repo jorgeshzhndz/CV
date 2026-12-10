@@ -66,7 +66,7 @@
   function hero() {
     const B = '#111', P = C.pink, L = '#111', Y = C.yellow, G = C.green;
     const swirl = (x, y, rx, ry, rot) =>
-      `<g class="eye" transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${P}"/><ellipse cx="${x}" cy="${y}" rx="${rx - 7}" ry="${ry - 7}" fill="#fff"/>` +
+      `<g class="eye" transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff"/>` +
       `<g class="pupil"><ellipse cx="${x}" cy="${y + 6}" rx="${rx * .6}" ry="${ry * .62}" fill="${B}"/><ellipse cx="${x + 2}" cy="${y + 9}" rx="${rx * .38}" ry="${ry * .4}" fill="#fff"/>` +
       `<path d="M${x - rx * .1} ${y + 2} a${rx * .22} ${ry * .24} 0 1 0 ${rx * .3} ${ry * .3}" fill="none" stroke="${B}" stroke-width="3" stroke-linecap="round"/></g></g>`;
     return `<svg viewBox="0 0 400 430" class="mascot mascot--hero" aria-hidden="true">
@@ -77,12 +77,12 @@
       <g class="arm arm--r"><path d="M296 200 C330 190 348 164 352 132" stroke="${B}" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="352" cy="120" r="17" fill="${B}"/><ellipse cx="338" cy="100" rx="8" ry="15" transform="rotate(-25 338 100)" fill="${B}"/><ellipse cx="358" cy="96" rx="8" ry="15" fill="${B}"/><ellipse cx="374" cy="106" rx="7" ry="13" transform="rotate(30 374 106)" fill="${B}"/></g>
       <g class="hero-db">
         <path d="M100 130 C100 116 300 116 300 130 V300 C300 342 100 342 100 300 Z" fill="${B}"/>
-        <path d="M100 214 C120 246 280 246 300 214" fill="none" stroke="${P}" stroke-width="8" stroke-linecap="round"/><path d="M100 262 C120 294 280 294 300 262" fill="none" stroke="${Y}" stroke-width="8" stroke-linecap="round"/>
+        <path d="M100 214 C120 246 280 246 300 214" fill="none" stroke="${P}" stroke-width="8" stroke-linecap="round"/>
         <ellipse cx="200" cy="128" rx="100" ry="30" fill="${L}"/>
         <ellipse cx="200" cy="128" rx="78" ry="19" fill="none" stroke="${C.blue}" stroke-width="6"/>
         <text x="200" y="324" text-anchor="middle" font-family="Bricolage Grotesque, DM Sans, sans-serif" font-weight="800" font-size="30" fill="#fff" letter-spacing="2">SQL</text>
         <g transform="translate(252 244)"><path d="M-9 -22 H9 V-9 H22 V9 H9 V22 H-9 V9 H-22 V-9 H-9 Z" fill="${C.blue}"/></g>
-        <path d="M118 248 H138 L146 234 L156 260 L166 240 L172 248 H186" stroke="${G}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M118 248 H138 L146 234 L156 260 L166 240 L172 248 H186" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
         
         <path class="mouth" d="M186 196 Q200 208 214 196" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
       </g>

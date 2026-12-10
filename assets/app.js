@@ -226,8 +226,18 @@
     const labels = {
       edad: 'Age', mujer: 'Sex', imc: 'BMI', imc_categoria: 'BMI category', tension_alta: 'High blood pressure',
       colesterol_alto: 'High cholesterol', diabetes: 'Diabetes', fuma: 'Tobacco', ejercicio_ocio: 'Exercise in free time',
-      dias_deporte: 'Days of sport', sentado_h: 'Hours sitting'
+      dias_deporte: 'Days of sport', sentado_h: 'Hours sitting', frec_alcohol: 'Alcohol',
+      dieta_fruta: 'Fruit', dieta_verdura: 'Vegetables', dieta_legumbres: 'Pulses', dieta_pescado: 'Fish',
+      dieta_carne_procesada: 'Processed meat', dieta_dulces: 'Sweets', dieta_refrescos: 'Sugary drinks',
+      dieta_comida_rapida: 'Fast food', dieta_aperitivos: 'Salty snacks'
     };
+    // Answer options use the survey's own codes (Spanish Health Survey 2025)
+    const OPTS = {
+      diet: ['Once or more a day', '4–6 times a week', '3 times a week', '1–2 times a week', 'Less than once a week', 'Never'],
+      alcohol: ['Daily or almost daily', '5–6 days a week', '3–4 days a week', '1–2 days a week', '2–3 days a month', 'Once a month', 'Less than once a month', 'Not in the last 12 months (quit)', 'Never, or only a sip to try it']
+    };
+    const DIET = ['frec_alcohol', 'dieta_fruta', 'dieta_verdura', 'dieta_legumbres', 'dieta_pescado', 'dieta_carne_procesada', 'dieta_dulces', 'dieta_refrescos', 'dieta_comida_rapida', 'dieta_aperitivos'];
+    form.querySelectorAll('select[data-opts]').forEach(sel => { sel.innerHTML = OPTS[sel.dataset.opts].map((t, i) => `<option value="${i + 1}"${i + 1 === +sel.dataset.def ? ' selected' : ''}>${t}</option>`).join(''); });
     const presets = {
       young: { edad: 28, mujer: '1', peso: 60, altura: 166, tension_alta: 0, colesterol_alto: 0, diabetes: 0, fuma: '4', ejercicio_ocio: '4', dias_deporte: 4, sentado_h: 6 },
       mid: { edad: 55, mujer: '0', peso: 92, altura: 174, tension_alta: 0, colesterol_alto: 1, diabetes: 0, fuma: '1', ejercicio_ocio: '1', dias_deporte: 0, sentado_h: 10 },
@@ -241,10 +251,11 @@
       return {
         edad: +g('edad'), mujer: +g('mujer'), imc, imc_categoria: cat,
         tension_alta: g('tension_alta') ? 1 : 2, colesterol_alto: g('colesterol_alto') ? 1 : 2, diabetes: g('diabetes') ? 1 : 2,
-        fuma: +g('fuma'), ejercicio_ocio: +g('ejercicio_ocio'), dias_deporte: +g('dias_deporte'), sentado_h: +g('sentado_h')
+        fuma: +g('fuma'), ejercicio_ocio: +g('ejercicio_ocio'), dias_deporte: +g('dias_deporte'), sentado_h: +g('sentado_h'),
+        ...Object.fromEntries(DIET.map(k => [k, +g(k)]))
       };
     }
-    // Logistic regression term for one feature (standard scaling / one-hot, exactly as the sklearn pipeline)
+    // Logistic regression term for one feature (standard scaling / one-hot, exactly as the trained sklearn model)
     function term(k, v) {
       if (M.num[k]) { const s = M.num[k]; return ((v - s.mean) / s.scale) * s.w; }
       if (k in M.bin) return v * M.bin[k];

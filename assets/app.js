@@ -57,6 +57,29 @@
   });
   $$('.project__icon, .mini__icon').forEach(el => el.addEventListener('click', e => boing(el, e.clientX, e.clientY)));
 
+  /* ---------- Interactive pointer: glossy blobs and glyphs bloom along the path ---------- */
+  if (!reduce && matchMedia('(pointer: fine)').matches) {
+    const cols = [C.pink, C.blue, C.green, C.yellow, C.orange], names = ['dna', 'ecg', 'snake', 'code', 'molecule', 'cross', 'bars', 'db', 'pill'];
+    let lx = 0, ly = 0, n = 0, last = 0;
+    addEventListener('pointermove', e => {
+      const now = performance.now();
+      if (now - last < 45 || Math.hypot(e.clientX - lx, e.clientY - ly) < 34) return;
+      last = now; lx = e.clientX; ly = e.clientY; n++;
+      if (e.target.closest('input, select, .hm, .board, .tbl, .demo__form')) return;
+      const t = document.createElement('span'), c = cols[n % cols.length];
+      t.className = 'trail' + (n % 3 ? ' blob-dot' : '');
+      t.style.left = lx + 'px'; t.style.top = ly + 'px';
+      t.style.setProperty('--s', (n % 3 ? 10 + Math.random() * 16 : 22 + Math.random() * 10) + 'px');
+      t.style.setProperty('--c', c);
+      t.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+      t.style.setProperty('--dy', (20 + Math.random() * 50) + 'px');
+      t.style.setProperty('--r', (Math.random() * 300 - 150) + 'deg');
+      if (!(n % 3)) t.innerHTML = glyph(names[(n / 3 | 0) % names.length], c);
+      document.body.appendChild(t);
+      t.addEventListener('animationend', () => t.remove());
+    }, { passive: true });
+  }
+
   /* ---------- Parade along the bottom ---------- */
   const parade = $('#parade');
   const lines = {

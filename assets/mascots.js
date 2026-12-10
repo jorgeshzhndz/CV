@@ -47,19 +47,31 @@
     return `<svg viewBox="0 0 100 92" class="mascot mascot--${type}" aria-hidden="true">${b}</svg>`;
   }
 
-  /* Hero: big flat database with a small smile */
+  /* Hero: blobby health-data SQL database with swirl eyes, noodle arms and big shoes */
   function hero() {
-    return `<svg viewBox="0 0 200 200" class="mascot mascot--hero" aria-hidden="true">
-      <ellipse cx="100" cy="182" rx="62" ry="8" fill="#111" opacity=".12"/>
+    const B = C.blue, P = C.pink, L = C.sky;
+    const swirl = (x, y, rx, ry, rot) =>
+      `<g class="eye" transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${P}"/><ellipse cx="${x}" cy="${y}" rx="${rx - 7}" ry="${ry - 7}" fill="#fff"/>` +
+      `<g class="pupil"><ellipse cx="${x}" cy="${y + 6}" rx="${rx * .6}" ry="${ry * .62}" fill="${B}"/><ellipse cx="${x + 2}" cy="${y + 9}" rx="${rx * .38}" ry="${ry * .4}" fill="#fff"/>` +
+      `<path d="M${x - rx * .1} ${y + 2} a${rx * .22} ${ry * .24} 0 1 0 ${rx * .3} ${ry * .3}" fill="none" stroke="${B}" stroke-width="5" stroke-linecap="round"/></g></g>`;
+    return `<svg viewBox="0 0 400 430" class="mascot mascot--hero" aria-hidden="true">
+      <ellipse cx="200" cy="412" rx="130" ry="12" fill="#111" opacity=".1"/>
+      <g class="leg leg--l"><path d="M160 330 C156 356 146 372 134 384" stroke="${B}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M78 404 C76 380 108 368 140 372 C168 376 178 390 172 404 C166 416 82 420 78 404 Z" fill="${P}"/><ellipse cx="108" cy="384" rx="14" ry="6" fill="#fff" opacity=".5"/></g>
+      <g class="leg leg--r"><path d="M240 330 C244 356 254 372 266 384" stroke="${B}" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M322 404 C324 380 292 368 260 372 C232 376 222 390 228 404 C234 416 318 420 322 404 Z" fill="${P}"/><ellipse cx="292" cy="384" rx="14" ry="6" fill="#fff" opacity=".5"/></g>
+      <g class="arm arm--l"><path d="M104 220 C70 226 52 250 46 280" stroke="${B}" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="44" cy="292" r="17" fill="${B}"/><ellipse cx="26" cy="300" rx="8" ry="14" transform="rotate(40 26 300)" fill="${B}"/><ellipse cx="40" cy="312" rx="8" ry="13" transform="rotate(10 40 312)" fill="${B}"/></g>
+      <g class="arm arm--r"><path d="M296 200 C330 190 348 164 352 132" stroke="${B}" stroke-width="18" fill="none" stroke-linecap="round"/><circle cx="352" cy="120" r="17" fill="${B}"/><ellipse cx="338" cy="100" rx="8" ry="15" transform="rotate(-25 338 100)" fill="${B}"/><ellipse cx="358" cy="96" rx="8" ry="15" fill="${B}"/><ellipse cx="374" cy="106" rx="7" ry="13" transform="rotate(30 374 106)" fill="${B}"/></g>
       <g class="hero-db">
-        <path d="M30 46 V150 A70 22 0 0 0 170 150 V46 Z" fill="${C.blue}"/>
-        <path d="M30 81 A70 22 0 0 0 170 81 M30 116 A70 22 0 0 0 170 116" fill="none" stroke="${C.sky}" stroke-width="6"/>
-        <ellipse cx="100" cy="46" rx="70" ry="22" fill="${C.sky}"/>
-        <ellipse cx="100" cy="46" rx="44" ry="11" fill="#fff" opacity=".35"/>
-        ${eye(80, 96, 7)}${eye(120, 96, 7)}
-        <ellipse cx="64" cy="110" rx="9" ry="5" fill="${C.pink}"/><ellipse cx="136" cy="110" rx="9" ry="5" fill="${C.pink}"/>
-        <path class="mouth" d="M90 114 Q100 124 110 114" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/>
+        <path d="M100 130 C100 116 300 116 300 130 V300 C300 342 100 342 100 300 Z" fill="${B}"/>
+        <path d="M100 190 C120 222 280 222 300 190 M100 248 C120 280 280 280 300 248" fill="none" stroke="${L}" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="200" cy="128" rx="100" ry="30" fill="${L}"/>
+        <ellipse cx="200" cy="128" rx="64" ry="15" fill="#fff" opacity=".45"/>
+        <text x="200" y="300" text-anchor="middle" font-family="Bricolage Grotesque, DM Sans, sans-serif" font-weight="800" font-size="34" fill="#fff" letter-spacing="2">SQL</text>
+        <g transform="translate(250 228)"><path d="M-9 -22 H9 V-9 H22 V9 H9 V22 H-9 V9 H-22 V-9 H-9 Z" fill="${P}"/></g>
+        <path d="M118 236 H138 L146 222 L156 248 L166 228 L172 236 H186" stroke="${P}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <ellipse cx="128" cy="180" rx="13" ry="7" fill="${P}" opacity=".85"/><ellipse cx="272" cy="180" rx="13" ry="7" fill="${P}" opacity=".85"/>
+        <path class="mouth" d="M184 186 Q200 202 216 186" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
       </g>
+      ${swirl(162, 112, 40, 58, -12)}${swirl(240, 108, 40, 58, 10)}
     </svg>`;
   }
 

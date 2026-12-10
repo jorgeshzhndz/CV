@@ -60,7 +60,7 @@
   /* ---------- Interactive pointer: glossy blobs and glyphs bloom along the path ---------- */
   if (!reduce && matchMedia('(pointer: fine)').matches) {
     /* Soft glowing orbs that bloom and drift up, like floating bubbles */
-    const cols = ['#ffffff', C.orange, C.green, C.pink, C.sky, '#ffffff', C.blue];
+    const cols = ['#b9c8ff', '#ffb3e8', '#ffcf99', '#a9f5bd', '#c9c7bf'];
     let lx = 0, ly = 0, n = 0, last = 0;
     addEventListener('pointermove', e => {
       const now = performance.now();
@@ -68,7 +68,7 @@
       last = now; lx = e.clientX; ly = e.clientY; n++;
       if (e.target.closest('input, select, .hm, .board, .tbl, .demo__form')) return;
       const t = document.createElement('span');
-      t.className = 'trail orb';
+      t.className = 'trail orb' + ['', ' orb--ring', ' orb--sq'][n % 3];
       t.style.left = lx + (Math.random() * 30 - 15) + 'px'; t.style.top = ly + (Math.random() * 30 - 15) + 'px';
       t.style.setProperty('--s', (6 + Math.random() ** 2 * 34) + 'px');
       t.style.setProperty('--c', cols[n % cols.length]);
@@ -81,11 +81,11 @@
 
   /* ---------- Ambient orbs drifting in the background ---------- */
   (() => {
-    const amb = document.createElement('div'), cols = ['#ffffff', C.orange, C.green, C.pink, C.sky, C.blue];
+    const amb = document.createElement('div'), cols = ['#b9c8ff', '#ffb3e8', '#ffcf99', '#a9f5bd', '#c9c7bf'];
     amb.className = 'ambient'; amb.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 16; i++) {
       const o = document.createElement('span'), r = Math.random;
-      o.className = 'orb';
+      o.className = 'orb' + ['', ' orb--ring', ' orb--sq'][i % 3];
       o.style.cssText = `left:${r() * 100}%;top:${r() * 100}%;--s:${8 + r() ** 2 * 46}px;--c:${cols[i % cols.length]};--t:${9 + r() * 10}s;--d:${-r() * 10}s;--dx:${r() * 120 - 60}px;--dy:${r() * 160 - 80}px`;
       amb.appendChild(o);
     }

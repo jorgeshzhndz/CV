@@ -61,6 +61,30 @@
     if (io) $$('.kicker').forEach(k => io.observe(k));
   })();
 
+  /* Hacker-style decode: headings resolve from random code characters */
+  (() => {
+    if (reduce) return;
+    const glyphs = '01<>/{}[]#$_=+*;:%&ABCDEF';
+    const decode = el => {
+      if (el._dec) return; el._dec = true;
+      const full = el._full || (el._full = el.textContent), n = full.length; let f = 0; el.classList.add('scramble');
+      const tick = () => {
+        f++;
+        el.textContent = [...full].map((c, i) => c === ' ' || i < f * 1.2 - 6 ? c : glyphs[(Math.random() * glyphs.length) | 0]).join('');
+        if (f * 1.2 - 6 < n) setTimeout(tick, 28); else { el.textContent = full; el.classList.remove('scramble'); }
+      };
+      tick();
+    };
+    setTimeout(() => { $$('.hero .chip, .role b').forEach(decodeText); }, 500);
+    function decodeText(el) {
+      if (el.children.length) { [...el.childNodes].filter(t => t.nodeType === 3 && t.textContent.trim()).forEach(t => { const sp = document.createElement('span'); sp.textContent = t.textContent; t.replaceWith(sp); decode(sp); }); }
+      else decode(el);
+    }
+    const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); decodeText(e.target); } }), { threshold: .6 });
+    if (io) $$('main h2, main h3').forEach(h => { if (!h.children.length) io.observe(h); });
+    $$('.role').forEach(r => r.addEventListener('mouseenter', () => { const b = r.querySelector('b'); if (!b.classList.contains('scramble')) { b._dec = false; decode(b); } }));
+  })();
+
   /* Highlight pop-ups in the hero, two at a time */
   (() => {
     const rs = $$('.role'); if (!rs.length) return; let i = 0;

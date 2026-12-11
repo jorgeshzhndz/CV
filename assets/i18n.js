@@ -4,6 +4,7 @@
 (function () {
   const ES = {
     // Navigation and hero
+    'Deep learning': 'Deep learning', 'APIs · FastAPI': 'APIs · FastAPI', 'Web scraping': 'Web scraping', 'NLP': 'PLN', 'SQL databases': 'Bases de datos SQL', 'Data visualisation': 'Visualización de datos',
     "Open to work · let's talk": 'Disponible · hablemos', 'Data Analyst': 'Analista de datos', 'Biotechnologist': 'Biotecnólogo', 'Public health researcher': 'Investigador en salud pública',
     'Lab and health research': 'Laboratorio e investigación en salud', 'Real-world data · pharmacoepidemiology': 'Datos de vida real · farmacoepidemiología',
     'From raw health data to decisions that matter.': 'De datos de salud en bruto a decisiones que importan.', 'Main fields': 'Campos principales',

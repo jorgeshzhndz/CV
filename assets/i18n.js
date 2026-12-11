@@ -10,6 +10,10 @@
     'LinkedIn profile': 'Perfil de LinkedIn', 'Contact': 'Contacto', 'Data Analyst & Data Scientist': 'Data Analyst y Data Scientist',
     "I turn raw data into clear decisions. I clean and join messy sources, analyse them with SQL, Python and R, build predictive models and explain the results to people who need to act on them. My background in biotechnology and health research means I'm comfortable with complex, high-stakes data.":
       'Convierto datos en bruto en decisiones claras. Limpio y uno fuentes desordenadas, las analizo con SQL, Python y R, construyo modelos predictivos y explico los resultados a quien tiene que actuar con ellos. Mi formación en biotecnología e investigación sanitaria me da soltura con datos complejos y sensibles.',
+    'Highlights': 'Destacados', 'Live model': 'Modelo en vivo', 'Heart-risk model · AUC 0.79': 'Modelo de riesgo cardiovascular · AUC 0,79', 'Try it in your browser →': 'Pruébalo en tu navegador →',
+    'Open to work': 'Disponible', 'Data Analyst · Data Scientist': 'Data Analyst · Data Scientist', 'Message me on LinkedIn →': 'Escríbeme por LinkedIn →', 'Dataset': 'Dataset',
+    '751,075 cultures analysed': '751.075 cultivos analizados', 'Explore the resistance map →': 'Explora el mapa de resistencias →', '2.6 M opioid dispensations': '2,6 M de dispensaciones de opioides',
+    'See the trends →': 'Ver la evolución →', 'Mini game': 'Minijuego', 'Find 4 pathogens →': 'Encuentra 4 patógenos →',
     'See my projects': 'Ver mis proyectos', 'Start here: see my projects': 'Empieza aquí: mis proyectos', 'Try the heart-risk model': 'Probar el modelo', 'Main tools': 'Herramientas principales',
     'Database mascot. Click me!': 'Mascota base de datos. ¡Haz clic!', 'click me': 'haz clic',
     'Exploratory data analysis': 'Análisis exploratorio de datos', 'Machine learning': 'Machine learning', 'Pharmacoepidemiology': 'Farmacoepidemiología',

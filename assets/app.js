@@ -29,6 +29,24 @@
     });
   }, { passive: true });
 
+  /* Name letters light up in theme colours under the cursor */
+  (() => {
+    const cols = [C.pink, C.blue, C.green, C.orange, C.pinkD];
+    $$('.hero h1 span').forEach(sp => { sp.innerHTML = [...sp.textContent].map(ch => ch === ' ' ? ' ' : `<span class="ltr">${ch}</span>`).join(''); });
+    let k = 0;
+    $$('.hero h1 .ltr').forEach(l => l.addEventListener('pointerenter', () => {
+      l.style.color = cols[k++ % cols.length]; l.classList.add('on');
+      clearTimeout(l._t); l._t = setTimeout(() => { l.style.color = ''; l.classList.remove('on'); }, 1400);
+    }));
+  })();
+
+  /* Highlight pop-ups in the hero, two at a time */
+  (() => {
+    const pops = $$('.pop'); if (!pops.length) return; let i = 0;
+    const show = () => { pops.forEach(p => p.classList.remove('is-a', 'is-b')); pops[i % pops.length].classList.add('is-a'); pops[(i + 1) % pops.length].classList.add('is-b'); i++; };
+    show(); if (!reduce) setInterval(show, 3800);
+  })();
+
   // Sticker burst
   function burst(x, y, n = 10) {
     if (reduce) return;

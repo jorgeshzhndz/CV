@@ -2,7 +2,8 @@
   const { mascot, glyph, bits, C } = window.Mascots;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* iOS 'Reduce Motion': keep the gentle animations (they are the site's character) and only drop the bursts and pointer trail */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, reduce = false;
   const fmt = (v, d = 1) => v.toFixed(d).replace(/\.0+$/, '');
 
   $('#year').textContent = new Date().getFullYear();
@@ -99,7 +100,7 @@
 
   // Sticker burst
   function burst(x, y, n = 10) {
-    if (reduce) return;
+    if (calm) return;
     for (let i = 0; i < n; i++) {
       const s = document.createElement('span');
       s.className = 'bit';
@@ -126,7 +127,7 @@
   $$('.project__icon, .mini__icon').forEach(el => el.addEventListener('click', e => boing(el, e.clientX, e.clientY)));
 
   /* ---------- Interactive pointer: glossy blobs and glyphs bloom along the path ---------- */
-  if (!reduce) {
+  if (!calm) {
     /* Soft glowing orbs that bloom and drift up, like floating bubbles */
     const cols = ['#b9c8ff', '#ffb3e8', '#ffcf99', '#a9f5bd', '#c9c7bf'];
     let lx = 0, ly = 0, n = 0, last = 0;
@@ -238,9 +239,9 @@
     document.body.classList.toggle('parade-off', off);
     toggle.setAttribute('aria-pressed', off);
     toggle.textContent = off ? 'Resume the parade' : 'Pause the parade';
-    try { localStorage.setItem('parade-off', off ? '1' : ''); } catch (e) {}
+    try { localStorage.setItem('parade-off-v2', off ? '1' : ''); } catch (e) {}
   };
-  let saved = ''; try { saved = localStorage.getItem('parade-off'); } catch (e) {}
+  let saved = ''; try { saved = localStorage.getItem('parade-off-v2'); } catch (e) {}
   setParade(reduce || saved === '1');
   toggle.addEventListener('click', () => setParade(!document.body.classList.contains('parade-off')));
 

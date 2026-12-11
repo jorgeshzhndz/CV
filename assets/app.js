@@ -75,13 +75,18 @@
       };
       tick();
     };
-    setTimeout(() => { $$('.hero .chip, .role b').forEach(decodeText); }, 500);
+    setTimeout(() => { $$('.hero .chip, .role b, .roles__kicker').forEach(decodeText); }, 500);
     function decodeText(el) {
       if (el.children.length) { [...el.childNodes].filter(t => t.nodeType === 3 && t.textContent.trim()).forEach(t => { const sp = document.createElement('span'); sp.textContent = t.textContent; t.replaceWith(sp); decode(sp); }); }
       else decode(el);
     }
     const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); decodeText(e.target); } }), { threshold: .6 });
     if (io) $$('main h2, main h3').forEach(h => { if (!h.children.length) io.observe(h); });
+    /* Touch screens: replay the decode on the chip and the open-to-work line every few seconds, and on tap */
+    if (matchMedia('(pointer: coarse)').matches) {
+      const again = () => $$('.hero .chip, .roles__kicker > span:not(:first-child)').forEach(el => { if (!el.classList.contains('scramble') && scrollY < innerHeight) { el._dec = false; decode(el); } });
+      setInterval(again, 9000); $('.hero .chip').addEventListener('click', again);
+    }
     $$('.role').forEach(r => r.addEventListener('mouseenter', () => { const b = r.querySelector('b'); if (!b.classList.contains('scramble')) { b._dec = false; decode(b); } }));
   })();
 

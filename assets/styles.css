@@ -394,10 +394,7 @@ select { font: inherit; font-size: .9rem; padding: .55rem .6rem; border: 2px sol
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s, transform .5s cubic-bezier(.2, .9, .3, 1.2); }
 .reveal.in { opacity: 1; transform: none; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  html { scroll-behavior: auto; }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 @media print {
   .masthead, .parade, .footer, .hero__art, .marquee, .demo, .gallery, .hero__actions, .project__icon, .mini__icon { display: none !important; }
@@ -542,7 +539,6 @@ select { font: inherit; font-size: .9rem; padding: .55rem .6rem; border: 2px sol
 .ambient { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .ambient .orb { position: absolute; width: var(--s); height: var(--s); opacity: .35; animation: drift var(--t) ease-in-out infinite alternate; animation-delay: var(--d); }
 @keyframes drift { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
-@media (prefers-reduced-motion: reduce) { .ambient .orb { animation: none; } }
 /* Mobile tuning */
 .project__body > *, .charts > *, .chart-card, .demo__grid > * { min-width: 0; }
 @media (max-width: 700px) {
@@ -577,7 +573,6 @@ select { font: inherit; font-size: .9rem; padding: .55rem .6rem; border: 2px sol
 @media (max-width: 820px) { .hero__hint { left: auto; right: .2rem; transform: rotate(-3deg); font-size: .7rem; } }
 .hero__hint span { display: inline-block; }
 @media (max-width: 820px) { .hero__hint span { transform: rotate(90deg); } }
-@media (prefers-reduced-motion: reduce) { .hero__walk, .hero__walk .hero__mascot, .hero__mascot .leg--l, .hero__mascot .leg--r { animation: none; } }
 
 /* ---------- Navigation: critter logo, section indicator, dropdown, back to top ---------- */
 .logo { display: inline-flex; align-items: center; }
@@ -653,7 +648,6 @@ html[lang="es"] .masthead nav ul a.is-active::after { content: "• estás aquí
 .logo span.logo__bug { background: none; border: 0; box-shadow: none; border-radius: 0; }
 .fields { inset: 0 0 60% 0; }
 .fields li { font-size: .78rem; }
-@media (prefers-reduced-motion: reduce) { .fields li { animation: none; opacity: 1; } }
 @media (max-width: 820px) {
   .hero__pops { display: none; }
   .hero__name { order: 1; } .hero__art { order: 2; } .hero__copy { order: 3; }
@@ -684,7 +678,6 @@ html[lang="es"] .masthead nav ul a.is-active::after { content: "• estás aquí
 .role.is-on span, .role:hover span { color: var(--ink); }
 .role.is-on[style*="--blue"], .role:hover[style*="--blue"], .role.is-on[style*="--blue"] small, .role:hover[style*="--blue"] small, .role.is-on[style*="--blue"] span, .role:hover[style*="--blue"] span { color: #fff; }
 @keyframes roleIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .role { animation: none; opacity: 1; } }
 
 /* Python-console nods: >>> prompt and a typing caret */
 .hero__punch { font-family: var(--mono); font-weight: 700; font-size: clamp(.95rem, 1.45vw, 1.15rem); letter-spacing: -.01em; color: var(--ink); }

@@ -4,6 +4,7 @@
 (function () {
   const ES = {
     // Navigation and hero
+    'SQL · Python · Power BI · dashboards': 'SQL · Python · Power BI · dashboards', 'Lab research · postbiotics · microbiology': 'Laboratorio · postbióticos · microbiología', 'Message me →': 'Escríbeme →',
     'Deep learning': 'Deep learning', 'APIs · FastAPI': 'APIs · FastAPI', 'Web scraping': 'Web scraping', 'NLP': 'PLN', 'SQL databases': 'Bases de datos SQL', 'Data visualisation': 'Visualización de datos',
     "Open to work · let's talk": 'Disponible · hablemos', 'Data Analyst': 'Analista de datos', 'Biotechnologist': 'Biotecnólogo', 'Public health researcher': 'Investigador en salud pública',
     'Lab and health research': 'Laboratorio e investigación en salud', 'Real-world data · pharmacoepidemiology': 'Datos de vida real · farmacoepidemiología',

@@ -713,3 +713,11 @@ html[lang="es"] .masthead nav ul a.is-active::after { content: "• estás aquí
 .fields li, .fields li[style*="--ink"], .fields li[style*="--blue"] { background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--ink); box-shadow: inset 3px 0 0 var(--c); }
 .fields li[style*="--yellow"], .fields li[style*="--orange"] { background: color-mix(in srgb, var(--c) 10%, #fff); }
 @keyframes diag { 0% { transform: translate(-14px, 14px); opacity: 0; } 6%, 30% { opacity: .82; } 36%, 100% { transform: translate(22px, -22px); opacity: 0; } }
+/* Longer role strips with inline info; "Message me" appears on hover */
+.role { min-width: 400px; padding: .6rem 1rem; gap: .7rem; }
+.role small { display: inline; font: 500 .8rem/1 var(--sans); color: var(--ink-2); white-space: nowrap; }
+.role.is-on small { color: var(--ink); }
+.role.is-on[style*="--blue"] small, .role:hover[style*="--blue"] small { color: #fff; }
+.role span { margin-left: auto !important; }
+.role:hover small { display: none; }
+@media (max-width: 1100px) { .role { min-width: 0; } }

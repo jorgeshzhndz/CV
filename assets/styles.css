@@ -667,3 +667,23 @@ html[lang="es"] .masthead nav ul a.is-active::after { content: "• estás aquí
 .menu-open .to-top, .menu-open .fab { opacity: 0; pointer-events: none; }
 .masthead nav ul a.is-active { text-decoration: none !important; }
 @media (min-width: 821px) { .masthead nav a.is-active:not(.nav-cta):not(.nav-li):not(.lang-switch) { text-decoration: underline !important; text-decoration-thickness: 3px !important; } }
+
+/* Logo: pill critter in a circle + JSH */
+.logo { gap: .55rem; }
+.logo span.logo__txt { font: 800 1.05rem/1 var(--display); letter-spacing: .02em; color: var(--blue); background: none; border: 0; box-shadow: none; width: auto; height: auto; display: inline; }
+/* Hero: open-to-work role cards, diagonal stack */
+.roles { height: auto; display: grid; justify-items: end; gap: .75rem; }
+.roles__kicker { display: flex; align-items: center; gap: .5rem; margin: 0 0 .2rem; font: 700 .72rem/1 var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); }
+.roles__kicker span { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); animation: ping 1.8s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 var(--lime); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+.role { width: min(100%, 320px); margin-right: calc(var(--i) * 1.8rem); display: grid; grid-template-columns: 12px 1fr; gap: .2rem .7rem; padding: .8rem 1rem; background: #fff; border-radius: 10px; box-shadow: 0 0 0 1.5px var(--ink), 4px 4px 0 var(--c); color: var(--ink); text-decoration: none; opacity: 0; animation: roleIn .6s cubic-bezier(.2, .9, .3, 1.2) forwards; animation-delay: calc(var(--i) * .15s + .2s); transition: background .35s, color .35s, translate .35s; }
+.role i { grid-row: 1 / 4; width: 12px; height: 12px; margin-top: .3rem; border-radius: 2px; background: var(--c); transition: background .35s; }
+.role b { font: 800 1.08rem/1.15 var(--display); }
+.role small { font: 500 .78rem/1.2 var(--sans); color: var(--ink-2); }
+.role span { font: 700 .72rem/1 var(--mono); color: var(--blue); margin-top: .2rem; }
+.role.is-on, .role:hover { background: var(--c); translate: -8px 0; }
+.role.is-on i, .role:hover i { background: #fff; }
+.role.is-on span, .role:hover span { color: var(--ink); }
+.role.is-on[style*="--blue"], .role:hover[style*="--blue"], .role.is-on[style*="--blue"] small, .role:hover[style*="--blue"] small, .role.is-on[style*="--blue"] span, .role:hover[style*="--blue"] span { color: #fff; }
+@keyframes roleIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .role { animation: none; opacity: 1; } }

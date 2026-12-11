@@ -49,9 +49,9 @@
 
   /* Highlight pop-ups in the hero, two at a time */
   (() => {
-    const pops = $$('.pop'); if (!pops.length) return; let i = 0;
-    const show = () => { pops.forEach(p => p.classList.remove('is-a', 'is-b')); pops[i % pops.length].classList.add('is-a'); pops[(i + 1) % pops.length].classList.add('is-b'); i++; };
-    show(); if (!reduce) setInterval(show, 3800);
+    const rs = $$('.role'); if (!rs.length) return; let i = 0;
+    const show = () => { rs.forEach((r, j) => r.classList.toggle('is-on', j === i % rs.length)); i++; };
+    show(); if (!reduce) setInterval(show, 2600);
   })();
 
   // Sticker burst

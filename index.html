@@ -18,15 +18,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=202612111500">
-  <script src="assets/i18n.js?v=202612111500"></script>
+  <link rel="stylesheet" href="assets/styles.css?v=202612111545">
+  <script src="assets/i18n.js?v=202612111545"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="masthead">
     <div class="wrap masthead__inner">
-      <a class="logo" href="#top" aria-label="Jorge Sánchez Hernández, home"><span class="logo__bug"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 36q-9-10-3-19M80 36q9-10 3-19" stroke="#2d5bff" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M36 78l-5 14M64 78l5 14" stroke="#2d5bff" stroke-width="7" stroke-linecap="round"/><rect x="10" y="22" width="80" height="60" rx="30" fill="#2d5bff"/><ellipse cx="38" cy="47" rx="8.5" ry="10" fill="#fff"/><ellipse cx="62" cy="47" rx="8.5" ry="10" fill="#fff"/><circle cx="39.5" cy="49" r="4.5" fill="#111"/><circle cx="63.5" cy="49" r="4.5" fill="#111"/><path d="M43 64q7 6 14 0" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/></svg></span></a>
+      <a class="logo" href="#top" aria-label="Jorge Sánchez Hernández, home"><span class="logo__bug"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#fff" stroke="#2d5bff" stroke-width="6"/><g stroke="#2d5bff" stroke-width="5" stroke-linecap="round" fill="none"><path d="M40 68l-4 14M60 68l4 14"/><path d="M30 82h8M62 82h8"/></g><g transform="rotate(-24 50 46)"><path d="M50 30H36a16 16 0 0 0 0 32h14z" fill="#2d5bff"/><path d="M50 30h14a16 16 0 0 1 0 32H50z" fill="#fff" stroke="#2d5bff" stroke-width="5" stroke-linejoin="round"/><path d="M50 30H36a16 16 0 0 0 0 32h14" fill="none" stroke="#2d5bff" stroke-width="5"/></g><circle cx="57" cy="42" r="3.6" fill="#111"/><circle cx="67" cy="38" r="3.6" fill="#111"/><path d="M57 51q6 3 11-3" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span><span class="logo__txt">JSH</span></a>
       <nav aria-label="Sections">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Menu"><span class="menu-btn__where">Home</span><span class="menu-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
         <ul id="nav-list">
@@ -55,12 +55,11 @@
           <h1><span>Jorge Sánchez</span><span>Hernández</span></h1>
           <p class="hero__punch">From messy health data to decisions that matter.</p>
         </div>
-        <aside class="hero__pops" aria-label="Highlights">
-          <a class="pop" href="#demo"><i style="--c:var(--pink)"></i><small>Live model</small><b>Heart-risk model · AUC 0.79</b><span>Try it in your browser →</span></a>
-          <a class="pop" href="https://www.linkedin.com/in/jsanchezhernandezz/" rel="noopener"><i style="--c:var(--lime)"></i><small>Open to work</small><b>Data Analyst · Data Scientist</b><span>Message me on LinkedIn →</span></a>
-          <a class="pop" href="#amr"><i style="--c:var(--blue)"></i><small>Dataset</small><b>751,075 cultures analysed</b><span>Explore the resistance map →</span></a>
-          <a class="pop" href="#tfm"><i style="--c:var(--orange)"></i><small>Master's thesis</small><b>2.6 M opioid dispensations</b><span>See the trends →</span></a>
-          <a class="pop" href="#game"><i style="--c:var(--yellow)"></i><small>Mini game</small><b>Pathogen hunt</b><span>Find 4 pathogens →</span></a>
+        <aside class="hero__pops roles" aria-label="Open to work">
+          <p class="roles__kicker"><span></span>Open to work · let's talk</p>
+          <a class="role" href="https://www.linkedin.com/in/jsanchezhernandezz/" rel="noopener" style="--c:var(--blue);--i:0"><i></i><b>Data Analyst</b><small>SQL · Python · Power BI</small><span>Message me on LinkedIn →</span></a>
+          <a class="role" href="https://www.linkedin.com/in/jsanchezhernandezz/" rel="noopener" style="--c:var(--pink);--i:1"><i></i><b>Biotechnologist</b><small>Lab and health research</small><span>Message me on LinkedIn →</span></a>
+          <a class="role" href="https://www.linkedin.com/in/jsanchezhernandezz/" rel="noopener" style="--c:var(--lime);--i:2"><i></i><b>Public health researcher</b><small>Real-world data · pharmacoepidemiology</small><span>Message me on LinkedIn →</span></a>
         </aside>
         <div class="hero__art">
           <ul class="fields" aria-label="Main fields"><li style="--c:var(--pink);--i:0">Pharmacoepidemiology</li><li style="--c:var(--blue);--i:1">Real-world data</li><li style="--c:var(--lime);--i:2">Machine learning</li><li style="--c:var(--yellow);--i:3">Public health</li><li style="--c:var(--orange);--i:4">Antimicrobial resistance</li><li style="--c:var(--ink);--i:5">Biotechnology</li></ul>
@@ -699,7 +698,7 @@
     <img alt="">
   </dialog>
 
-  <script src="assets/mascots.js?v=202612111500"></script>
-  <script src="assets/app.js?v=202612111500"></script>
+  <script src="assets/mascots.js?v=202612111545"></script>
+  <script src="assets/app.js?v=202612111545"></script>
 </body>
 </html>

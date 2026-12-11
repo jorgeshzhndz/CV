@@ -10,7 +10,7 @@
     'LinkedIn profile': 'Perfil de LinkedIn', 'Contact': 'Contacto', 'Data Analyst & Data Scientist': 'Data Analyst y Data Scientist',
     "I turn raw data into clear decisions. I clean and join messy sources, analyse them with SQL, Python and R, build predictive models and explain the results to people who need to act on them. My background in biotechnology and health research means I'm comfortable with complex, high-stakes data.":
       'Convierto datos en bruto en decisiones claras. Limpio y uno fuentes desordenadas, las analizo con SQL, Python y R, construyo modelos predictivos y explico los resultados a quien tiene que actuar con ellos. Mi formación en biotecnología e investigación sanitaria me da soltura con datos complejos y sensibles.',
-    'See my projects': 'Ver mis proyectos', 'Try the heart-risk model': 'Probar el modelo', 'Main tools': 'Herramientas principales',
+    'See my projects': 'Ver mis proyectos', 'Start here: see my projects': 'Empieza aquí: mis proyectos', 'Try the heart-risk model': 'Probar el modelo', 'Main tools': 'Herramientas principales',
     'Database mascot. Click me!': 'Mascota base de datos. ¡Haz clic!', 'click me': 'haz clic',
     'Exploratory data analysis': 'Análisis exploratorio de datos', 'Machine learning': 'Machine learning', 'Pharmacoepidemiology': 'Farmacoepidemiología',
     'Real-world evidence': 'Evidencia de vida real', 'SQL databases': 'Bases de datos SQL', 'Data visualisation': 'Visualización de datos',

@@ -53,7 +53,7 @@
   hero.addEventListener('click', e => {
     const r = hero.getBoundingClientRect();
     boing(hero, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 3);
-    $('.hero__hint').classList.add('is-gone');
+    // hint stays visible: it is the call to action
   });
   $$('.project__icon, .mini__icon').forEach(el => el.addEventListener('click', e => boing(el, e.clientX, e.clientY)));
 

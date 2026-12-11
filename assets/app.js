@@ -47,6 +47,20 @@
     if (matchMedia('(pointer: coarse)').matches) setInterval(() => { if (scrollY < innerHeight) wave(); }, 7000);
   })();
 
+  /* Code-style typing: the punchline and the section kickers write themselves like a Python console */
+  (() => {
+    const type = (el, speed, keep) => {
+      if (reduce || el._typed) return; el._typed = true;
+      const full = el.textContent; el.style.minHeight = el.offsetHeight + 'px'; el.textContent = ''; el.classList.add('is-typing');
+      let n = 0; const t = setInterval(() => { el.textContent = full.slice(0, ++n); if (n >= full.length) { clearInterval(t); el.style.minHeight = '';
+        if (!keep) setTimeout(() => el.classList.remove('is-typing'), 1600); } }, speed);
+    };
+    const punch = $('.hero__punch .type');
+    if (punch) setTimeout(() => type(punch, 42, true), 900);
+    const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); type(e.target, 34); } }), { threshold: 1 });
+    if (io) $$('.kicker').forEach(k => io.observe(k));
+  })();
+
   /* Highlight pop-ups in the hero, two at a time */
   (() => {
     const rs = $$('.role'); if (!rs.length) return; let i = 0;

@@ -687,3 +687,10 @@ html[lang="es"] .masthead nav ul a.is-active::after { content: "• estás aquí
 .role.is-on[style*="--blue"], .role:hover[style*="--blue"], .role.is-on[style*="--blue"] small, .role:hover[style*="--blue"] small, .role.is-on[style*="--blue"] span, .role:hover[style*="--blue"] span { color: #fff; }
 @keyframes roleIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .role { animation: none; opacity: 1; } }
+
+/* Python-console nods: >>> prompt and a typing caret */
+.hero__punch { font-family: var(--mono); font-weight: 700; font-size: clamp(.95rem, 1.45vw, 1.15rem); letter-spacing: -.01em; color: var(--ink); }
+.hero__punch::before { display: none; }
+.hero__punch .py { color: var(--blue); margin-right: .2em; }
+.is-typing::after { content: ""; display: inline-block; width: .55em; height: 1.05em; margin-left: .12em; vertical-align: -.15em; background: var(--blue); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }

@@ -6,7 +6,7 @@
     // Navigation and hero
     "Open to work · let's talk": 'Disponible · hablemos', 'Data Analyst': 'Analista de datos', 'Biotechnologist': 'Biotecnólogo', 'Public health researcher': 'Investigador en salud pública',
     'Lab and health research': 'Laboratorio e investigación en salud', 'Real-world data · pharmacoepidemiology': 'Datos de vida real · farmacoepidemiología',
-    'From messy health data to decisions that matter.': 'De datos de salud desordenados a decisiones que importan.', 'Main fields': 'Campos principales',
+    'From raw health data to decisions that matter.': 'De datos de salud en bruto a decisiones que importan.', 'Main fields': 'Campos principales',
     'Pharmacoepidemiology': 'Farmacoepidemiología', 'Real-world data': 'Datos de vida real', 'Public health': 'Salud pública',
     'Antimicrobial resistance': 'Resistencia antimicrobiana', 'Biotechnology': 'Biotecnología', 'Home': 'Inicio', 'Menu': 'Menú', 'Back to top': 'Volver arriba',
     'Jorge Sánchez Hernández · Data Analyst & Data Scientist': 'Jorge Sánchez Hernández · Analista y científico de datos',

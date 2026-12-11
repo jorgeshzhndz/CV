@@ -1,9 +1,9 @@
 # **Jorge Sánchez Hernández**
-### Biotechnology Graduate | Data Scientist | Healthcare & Real-World Evidence Researcher
+### Biotechnology Graduate | Data Analyst & Data Scientist | Healthcare & Real-World Evidence Researcher
 
 📍 Valencia, Spain  
 📧 [jorge7sh@gmail.com](mailto:jorge7sh@gmail.com)  
-💼 [LinkedIn: jsanchezhernandezz](https://linkedin.com)  
+💼 [LinkedIn: jsanchezhernandezz](https://www.linkedin.com/in/jsanchezhernandezz/)  
 📞 (+34) 678263313
 
 ---
@@ -46,7 +46,7 @@ Biotechnologist with a master’s degree in Research and Rational Use of Medicin
 * Evaluation of benefit-risk balance of pharmacological treatments.
 * Real World Data management and optimization of SQL databases.
 * Fundamentals of pharmacovigilance and drug safety monitoring.
-* [**Master’s thesis:** Analysis of opioid consumption trends in Navarre](https://www.linkedin.com/in/jsanchezhernandezz/overlay/Project/619929090/treasury/?profileId=ACoAAE71NUcBciANPPCi26vS8RTZaVVXKptJXZ8)
+* **Master’s thesis:** Analysis of opioid consumption trends in Navarre
 
 ### Bachelor’s Degree in Biotechnology
 **University of Zaragoza**  
@@ -63,7 +63,7 @@ Biotechnologist with a master’s degree in Research and Rational Use of Medicin
 
 ## Certificates
 * ICH Good Clinical Practice E6(R3) & Science Communication
-* Universitary Microcredential in Pharmacogenetics (University of Valencia)
+* University Microcredential in Pharmacogenetics (University of Valencia)
 * Python Programming Basics (Santander Open Academy)
 
 ---
@@ -71,6 +71,7 @@ Biotechnologist with a master’s degree in Research and Rational Use of Medicin
 ## Languages
 * **Spanish:** Native
 * **English:** Fluent (C1 Advanced Cambridge)
+* **Catalan:** Intermediate
 * **Italian:** Elementary
 
 ---

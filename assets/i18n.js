@@ -4,13 +4,22 @@
 (function () {
   const ES = {
     // Navigation and hero
+    "Open to work · let's talk": 'Disponible · hablemos', 'Data Analyst': 'Analista de datos', 'Biotechnologist': 'Biotecnólogo', 'Public health researcher': 'Investigador en salud pública',
+    'Lab and health research': 'Laboratorio e investigación en salud', 'Real-world data · pharmacoepidemiology': 'Datos de vida real · farmacoepidemiología',
+    'From raw health data to decisions that matter.': 'De datos de salud en bruto a decisiones que importan.', 'Main fields': 'Campos principales',
+    'Pharmacoepidemiology': 'Farmacoepidemiología', 'Real-world data': 'Datos de vida real', 'Public health': 'Salud pública',
+    'Antimicrobial resistance': 'Resistencia antimicrobiana', 'Biotechnology': 'Biotecnología', 'Home': 'Inicio', 'Menu': 'Menú', 'Back to top': 'Volver arriba',
     'Jorge Sánchez Hernández · Data Analyst & Data Scientist': 'Jorge Sánchez Hernández · Analista y científico de datos',
     'Skip to content': 'Saltar al contenido', 'Jorge Sánchez Hernández, home': 'Jorge Sánchez Hernández, inicio', 'Sections': 'Secciones',
     'Projects': 'Proyectos', 'Live demo': 'Demo en vivo', 'Theses': 'TFM y TFG', 'About': 'Sobre mí', 'Experience': 'Experiencia',
     'LinkedIn profile': 'Perfil de LinkedIn', 'Contact': 'Contacto', 'Data Analyst & Data Scientist': 'Data Analyst y Data Scientist',
     "I turn raw data into clear decisions. I clean and join messy sources, analyse them with SQL, Python and R, build predictive models and explain the results to people who need to act on them. My background in biotechnology and health research means I'm comfortable with complex, high-stakes data.":
       'Convierto datos en bruto en decisiones claras. Limpio y uno fuentes desordenadas, las analizo con SQL, Python y R, construyo modelos predictivos y explico los resultados a quien tiene que actuar con ellos. Mi formación en biotecnología e investigación sanitaria me da soltura con datos complejos y sensibles.',
-    'See my projects': 'Ver mis proyectos', 'Try the heart-risk model': 'Probar el modelo', 'Main tools': 'Herramientas principales',
+    'Highlights': 'Destacados', 'Live model': 'Modelo en vivo', 'Heart-risk model · AUC 0.79': 'Modelo de riesgo cardiovascular · AUC 0,79', 'Try it in your browser →': 'Pruébalo en tu navegador →',
+    'Open to work': 'Disponible', 'Data Analyst · Data Scientist': 'Data Analyst · Data Scientist', 'Message me on LinkedIn →': 'Escríbeme por LinkedIn →', 'Dataset': 'Dataset',
+    '751,075 cultures analysed': '751.075 cultivos analizados', 'Explore the resistance map →': 'Explora el mapa de resistencias →', '2.6 M opioid dispensations': '2,6 M de dispensaciones de opioides',
+    'See the trends →': 'Ver la evolución →', 'Mini game': 'Minijuego', 'Find 4 pathogens →': 'Encuentra 4 patógenos →',
+    'See my projects': 'Ver mis proyectos', 'Start here: see my projects': 'Empieza aquí: mis proyectos', 'Try the heart-risk model': 'Probar el modelo', 'Main tools': 'Herramientas principales',
     'Database mascot. Click me!': 'Mascota base de datos. ¡Haz clic!', 'click me': 'haz clic',
     'Exploratory data analysis': 'Análisis exploratorio de datos', 'Machine learning': 'Machine learning', 'Pharmacoepidemiology': 'Farmacoepidemiología',
     'Real-world evidence': 'Evidencia de vida real', 'SQL databases': 'Bases de datos SQL', 'Data visualisation': 'Visualización de datos',

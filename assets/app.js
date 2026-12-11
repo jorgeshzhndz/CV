@@ -29,6 +29,45 @@
     });
   }, { passive: true });
 
+  /* Name letters light up in theme colours under the cursor */
+  (() => {
+    const cols = [C.pink, C.blue, C.green, C.orange, C.pinkD];
+    $$('.hero h1 span').forEach(sp => { sp.innerHTML = [...sp.textContent].map(ch => ch === ' ' ? ' ' : `<span class="ltr">${ch}</span>`).join(''); });
+    let k = 0;
+    $$('.hero h1 .ltr').forEach(l => l.addEventListener('pointerenter', () => {
+      l.style.color = cols[k++ % cols.length]; l.classList.add('on');
+      clearTimeout(l._t); l._t = setTimeout(() => { l.style.color = ''; l.classList.remove('on'); }, 1400);
+    }));
+    /* Colour wave: on load, on tap, and every few seconds on touch screens */
+    const h1 = $('.hero h1'), ls = $$('.hero h1 .ltr');
+    const wave = () => { if (reduce) return; ls.forEach((l, j) => setTimeout(() => {
+      l.style.color = cols[j % cols.length]; clearTimeout(l._t); l._t = setTimeout(() => { l.style.color = ''; }, 700);
+    }, j * 55)); };
+    setTimeout(wave, 700); h1.addEventListener('click', wave);
+    if (matchMedia('(pointer: coarse)').matches) setInterval(() => { if (scrollY < innerHeight) wave(); }, 7000);
+  })();
+
+  /* Code-style typing: the punchline and the section kickers write themselves like a Python console */
+  (() => {
+    const type = (el, speed, keep) => {
+      if (reduce || el._typed) return; el._typed = true;
+      const full = el.textContent; el.style.minHeight = el.offsetHeight + 'px'; el.textContent = ''; el.classList.add('is-typing');
+      let n = 0; const t = setInterval(() => { el.textContent = full.slice(0, ++n); if (n >= full.length) { clearInterval(t); el.style.minHeight = '';
+        if (!keep) setTimeout(() => el.classList.remove('is-typing'), 1600); } }, speed);
+    };
+    const punch = $('.hero__punch .type');
+    if (punch) setTimeout(() => type(punch, 42, true), 900);
+    const io = 'IntersectionObserver' in window && new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); type(e.target, 34); } }), { threshold: 1 });
+    if (io) $$('.kicker').forEach(k => io.observe(k));
+  })();
+
+  /* Highlight pop-ups in the hero, two at a time */
+  (() => {
+    const rs = $$('.role'); if (!rs.length) return; let i = 0;
+    const show = () => { rs.forEach((r, j) => r.classList.toggle('is-on', j === i % rs.length)); i++; };
+    show(); if (!reduce) setInterval(show, 2600);
+  })();
+
   // Sticker burst
   function burst(x, y, n = 10) {
     if (reduce) return;
@@ -53,12 +92,12 @@
   hero.addEventListener('click', e => {
     const r = hero.getBoundingClientRect();
     boing(hero, e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 3);
-    $('.hero__hint').classList.add('is-gone');
+    // hint stays visible: it is the call to action
   });
   $$('.project__icon, .mini__icon').forEach(el => el.addEventListener('click', e => boing(el, e.clientX, e.clientY)));
 
   /* ---------- Interactive pointer: glossy blobs and glyphs bloom along the path ---------- */
-  if (!reduce && matchMedia('(pointer: fine)').matches) {
+  if (!reduce) {
     /* Soft glowing orbs that bloom and drift up, like floating bubbles */
     const cols = ['#b9c8ff', '#ffb3e8', '#ffcf99', '#a9f5bd', '#c9c7bf'];
     let lx = 0, ly = 0, n = 0, last = 0;
@@ -77,7 +116,54 @@
       document.body.appendChild(t);
       t.addEventListener('animationend', () => t.remove());
     }, { passive: true });
+    /* Touch screens: a small bloom where you tap, and a few orbs while you scroll */
+    if (matchMedia('(pointer: coarse)').matches) {
+      const spawn = (x, y, k) => { const t = document.createElement('span');
+        t.className = 'trail orb' + ['', ' orb--ring', ' orb--sq'][k % 3];
+        t.style.left = x + 'px'; t.style.top = y + 'px';
+        t.style.setProperty('--s', (8 + Math.random() * 22) + 'px'); t.style.setProperty('--c', cols[k % cols.length]);
+        t.style.setProperty('--dx', (Math.random() * 90 - 45) + 'px'); t.style.setProperty('--dy', (-30 - Math.random() * 80) + 'px');
+        document.body.appendChild(t); t.addEventListener('animationend', () => t.remove()); };
+      addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || e.target.closest('input, select, .board, .tbl')) return;
+        for (let k = 0; k < 5; k++) spawn(e.clientX, e.clientY, k); }, { passive: true });
+      let ls = 0, k = 0;
+      addEventListener('scroll', () => { const now = performance.now(); if (now - ls < 260) return; ls = now; k++;
+        spawn(k % 2 ? innerWidth * (.04 + Math.random() * .12) : innerWidth * (.84 + Math.random() * .12), innerHeight * (.3 + Math.random() * .5), k); }, { passive: true });
+    }
   }
+
+  /* ---------- Navigation: dropdown, where-you-are, progress, back to top ---------- */
+  (() => {
+    const nav = $('.masthead nav'), btn = $('.menu-btn'), where = $('.menu-btn__where'), bar = $('.progress'), top = $('.to-top');
+    const close = () => { nav.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', () => { const o = nav.classList.toggle('is-open'); btn.setAttribute('aria-expanded', o); });
+    nav.addEventListener('click', e => { if (e.target.closest('ul a')) close(); });
+    document.addEventListener('click', e => { if (!e.target.closest('.masthead')) close(); });
+    addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    /* EN/ES switch stays visible in the mobile bar */
+    const addLs = () => { const ls = $('.masthead nav .lang-switch'); if (ls && !$('.masthead__inner > .lang-switch')) $('.masthead__inner').insertBefore(ls.cloneNode(true), nav); };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(addLs, 0)); else setTimeout(addLs, 0);
+    const secs = [['top', 'Home'], ['projects', 'Projects'], ['demo', 'Live demo'], ['amr', 'Antibiotic resistance'], ['tfm', 'Theses'], ['game', 'Pathogen hunt'], ['about', 'About'], ['experience', 'Experience'], ['contact', 'Contact']]
+      .map(([id, label]) => ({ el: document.getElementById(id), id, label })).filter(o => o.el);
+    let cur = '';
+    const update = () => {
+      const h = document.documentElement, max = h.scrollHeight - innerHeight;
+      bar.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max) : 0);
+      top.classList.toggle('is-on', scrollY > innerHeight * .8);
+      const y = scrollY + innerHeight * .35; let now = secs[0];
+      secs.forEach(o => { if (o.el.getBoundingClientRect().top + scrollY <= y) now = o; });
+      if (now.id === 'tfm' && $('#tfg') && $('#tfg').getBoundingClientRect().top < innerHeight * .35) now = { id: 'tfm', label: "Bachelor's thesis" };
+      else if (now.id === 'tfm') now = { id: 'tfm', label: "Master's thesis" };
+      if (now.label === cur) return; cur = now.label;
+      where.textContent = now.label;
+      $$('.masthead nav ul a').forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === '#' + now.id));
+    };
+    addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); update();
+    if (window.ResizeObserver) new ResizeObserver(update).observe(document.body);
+    btn.addEventListener('click', () => document.body.classList.toggle('menu-open', nav.classList.contains('is-open')));
+    nav.addEventListener('click', () => document.body.classList.toggle('menu-open', nav.classList.contains('is-open')));
+    document.addEventListener('click', () => document.body.classList.toggle('menu-open', nav.classList.contains('is-open')));
+  })();
 
   /* ---------- Ambient orbs drifting in the background ---------- */
   (() => {

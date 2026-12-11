@@ -709,3 +709,7 @@ html[lang="es"] .masthead nav ul a.is-active::after { content: "• estás aquí
 .roles__cta { margin: .3rem 2.8rem 0 0; font: 700 .74rem/1 var(--mono); color: var(--blue); text-decoration: none; border-bottom: 2px solid currentColor; padding-bottom: 2px; }
 .roles__cta:hover { color: var(--ink); }
 .scramble { font-variant-ligatures: none; }
+/* Softer sliding tiles: light tints, colour only as a thin edge */
+.fields li, .fields li[style*="--ink"], .fields li[style*="--blue"] { background: color-mix(in srgb, var(--c) 14%, #fff); color: var(--ink); box-shadow: inset 3px 0 0 var(--c); }
+.fields li[style*="--yellow"], .fields li[style*="--orange"] { background: color-mix(in srgb, var(--c) 10%, #fff); }
+@keyframes diag { 0% { transform: translate(-14px, 14px); opacity: 0; } 6%, 30% { opacity: .82; } 36%, 100% { transform: translate(22px, -22px); opacity: 0; } }
